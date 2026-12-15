@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 120" role="img" aria-label="Kaaifeesten 100 jaar">
+<style>
+.bar{transform-origin:119px 60px;transform:scaleX(0);animation:bar 8s cubic-bezier(.7,0,.2,1) infinite}
+.num{opacity:0;animation:num 8s ease infinite}
+@keyframes bar{0%,37.5%{transform:scaleX(0)}45%,86%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}
+@keyframes num{0%,43%{opacity:0;transform:translateX(-10px)}50%,80%{opacity:1;transform:translateX(0)}86%,100%{opacity:0;transform:translateX(-10px)}}
+@media (prefers-reduced-motion:reduce){.bar,.num{animation:none}}
+</style>
+<path d="M0 60V0A60 60 0 0 1 60 60Z" fill="#4353E0"/>
+<path d="M60 0H120A60 60 0 0 1 60 60Z" fill="#2F3DCC"/>
+<rect y="60" width="60" height="60" fill="#1B22A8"/>
+<rect class="bar" x="119" y="60" width="49" height="60" fill="#7B88F8"/>
+<path d="M60 60H120V120A60 60 0 0 1 60 60Z" fill="#7B88F8"/>
+<g class="num">
+<polygon points="106.7,78 101,78 95.7,81.5 95.7,87.5 100.2,84.6 100.2,102 106.7,102" fill="#fff"/>
+<ellipse cx="119.1" cy="90" rx="6.2" ry="8.8" fill="none" stroke="#fff" stroke-width="6.4"/>
+<ellipse cx="140.9" cy="90" rx="6.2" ry="8.8" fill="none" stroke="#fff" stroke-width="6.4"/>
+</g>
+</svg>
