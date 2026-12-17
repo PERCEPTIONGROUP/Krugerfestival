@@ -559,3 +559,61 @@ html.intro-fast .intro svg>:nth-child(3){animation-delay:.35s}html.intro-fast .i
 .kc-meta span{white-space:nowrap}
 @media (min-width:641px) and (max-width:1000px){.kc-meta{font-size:11.5px;gap:6px}.kc-kick{font-size:9px}.kc-logo{font-size:13px}.card.kc .card-b{padding:0 14px 14px!important}.kc-top{padding:14px}}
 @media (min-width:641px) and (max-width:1000px){.card.kc .card-name{font-size:23px}}
+
+/* Kaart: enkel "Wanneer" */
+.kc-meta span:last-child{text-align:left}
+
+/* Kaartnaam schaalt met de kaart en de lengte van de naam: tekstblok blijft even hoog */
+.card.kc{container-type:inline-size}
+.card.kc .card-name{font-size:11.4cqw!important;line-height:1}
+.card.kc[data-len="m"] .card-name{font-size:9.4cqw!important}
+.card.kc[data-len="l"] .card-name{font-size:7.4cqw!important;line-height:1.04;letter-spacing:-.03em}
+.card.kc .card-row{min-height:15.5cqw;align-items:flex-end}
+
+/* ---------- partners: klikbare tegels, eigen pagina, sponsorblok ---------- */
+.partners>*{background:var(--paper);height:112px;display:grid;place-items:center;text-align:center;padding:12px;font:600 17px/1.15 var(--display);letter-spacing:-.01em;color:var(--ink-2);transition:background .25s,color .25s;position:relative;width:100%}
+.partners>a,.partners>button{cursor:pointer}
+.partners>*:hover{background:var(--paper-2);color:var(--b2)}
+.partners>* span{display:block;opacity:0;transform:translateY(10px);transition:opacity .6s var(--out),transform .6s var(--out);transition-delay:calc(var(--i,0)*.035s + .1s)}
+.partners.in>* span{opacity:1;transform:none}
+.partners>* img{max-width:150px;max-height:64px;object-fit:contain}
+.partners>* i{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--b2);box-shadow:inset 0 0 0 1.5px currentColor;opacity:.55;transition:opacity .25s,background .25s,color .25s}
+.partners>* i svg{width:11px;height:11px}
+.partners>*:hover i{opacity:1;background:var(--b2);color:#fff}
+.partners.partners--page>*{height:clamp(120px,11vw,160px);font-size:19px}
+.lb-in--p{grid-template-columns:1fr!important;grid-template-rows:auto!important;max-width:560px;height:fit-content;max-height:calc(100% - 40px);border-radius:var(--r)}
+.lb-in--p .lb-body{padding:clamp(72px,7vw,84px) clamp(24px,3.4vw,44px) clamp(28px,3.4vw,44px);gap:18px}
+.lb-in--p .lb-name{font-size:clamp(34px,4vw,52px);color:var(--b3)}
+.lb-in--p .lb-x{background:var(--navy);color:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lb-plogo{max-width:180px;max-height:80px;object-fit:contain;align-self:flex-start}
+.spons{margin-top:clamp(64px,8vw,120px);display:grid;grid-template-columns:1.25fr 1fr;background:var(--navy);color:#fff;border-radius:var(--r) var(--r) var(--R) var(--r);overflow:hidden;scroll-margin-top:110px}
+.spons-txt{padding:clamp(28px,4vw,64px);display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.spons .eyebrow{color:var(--b100)}.spons .eyebrow::before{background:var(--b4)}
+.spons .h2{color:#fff;font-size:clamp(40px,5.4vw,84px)}
+.spons p:not(.eyebrow){max-width:46ch;font-size:18px;line-height:1.45;color:rgba(255,255,255,.86)}
+.spons-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn--ghost{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);color:#fff}.btn--ghost:hover{background:#fff;color:var(--navy)}
+.spons-art{position:relative;min-height:300px;background:var(--b3)}
+.spons-art svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:900px){.spons{grid-template-columns:1fr}.spons-art{min-height:200px;order:-1}}
+@media (max-width:640px){.spons p:not(.eyebrow){font-size:16px}.spons-act .btn{width:100%;justify-content:center}.partners.partners--page>*{height:104px;font-size:16px}}
+/* logo linksboven weg zolang het menu open staat */
+body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
+
+/* ---------- tickets krimpen altijd mee met het scherm ---------- */
+.tickets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ticket{min-width:0;container-type:inline-size}
+.t-top,.t-head,.t-head>div,.t-stub,.t-pre{min-width:0}
+.t-name,.t-desc{overflow-wrap:anywhere}
+.t-pre b,.t-pre small{white-space:normal!important}
+.t-price{flex-wrap:wrap}
+@media (min-width:641px) and (max-width:1000px){.tickets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tickets{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:350px){
+  .t-top{padding:22px 20px 24px}
+  .t-stub{flex-direction:column;align-items:stretch;padding:18px 20px 20px;gap:14px}
+  .t-stub .btn{width:100%;justify-content:center}
+  .t-price b{font-size:56px}
+  .t-ico{width:44px;height:44px}
+}
+@media (max-width:640px){.spons-act .btn{white-space:nowrap;font-size:14.5px;padding-inline:14px;gap:8px}}

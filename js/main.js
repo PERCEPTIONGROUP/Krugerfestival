@@ -1,10 +1,29 @@
 (() => {
-  const { artists, days, partners, start } = window.KF;
+  const { artists, days, partners, start, sponsorUrl } = window.KF;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
   const bySlug = Object.fromEntries(artists.map(a => [a.slug, a]));
   const photo = a => `assets/artists/${a.slug}.jpg`;
+  /* focuspunt: het hoofd blijft in beeld, wat de uitsnede ook is */
+  const foc = a => a && a.focus ? ` data-focus="${a.focus.join(',')}"` : '';
+  const placeFocus = img => {
+    const [fx, fy] = img.dataset.focus.split(',').map(Number);
+    const bw = img.clientWidth, bh = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!bw || !bh || !nw || !nh) return;
+    const s = Math.max(bw / nw, bh / nh), w = nw * s, h = nh * s;
+    const pos = (f, size, box, at) => size - box < 1 ? 50 : Math.min(100, Math.max(0, (f / 100 * size - at * box) / (size - box) * 100));
+    img.style.objectPosition = `${pos(fx, w, bw, .5).toFixed(1)}% ${pos(fy, h, bh, .42).toFixed(1)}%`;
+  };
+  const focusRO = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => placeFocus(e.target))) : null;
+  const bindFocus = (root = document) => root.querySelectorAll('img[data-focus]:not([data-fb])').forEach(img => {
+    img.dataset.fb = 1;
+    if (img.complete) placeFocus(img); else img.addEventListener('load', () => placeFocus(img), { once: true });
+    if (focusRO) focusRO.observe(img);
+  });
+  new MutationObserver(() => bindFocus()).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', () => bindFocus());
+
 
   /* ---------- logo-geometrie ---------- */
   const TILES = '<path d="M0 60V0A60 60 0 0 1 60 60Z" fill="#4353E0"/><path d="M60 0H120A60 60 0 0 1 60 60Z" fill="#2F3DCC"/><rect y="60" width="60" height="60" fill="#1B22A8"/><path d="M60 60H120V120A60 60 0 0 1 60 60Z" fill="#7B88F8"/>';
@@ -40,7 +59,7 @@
   </header>
   <nav class="menu" id="menu" aria-label="Hoofdmenu">
     <ol>
-      ${[['Home', 'index.html'], ['Line-up', H + '#lineup'], ['Programma', 'programma.html'], ['Tickets', H + '#tickets'], ['Waarom &amp; waar', H + '#waarom'], ['Partners', H + '#partners']]
+      ${[['Home', 'index.html'], ['Line-up', H + '#lineup'], ['Programma', 'programma.html'], ['Tickets', H + '#tickets'], ['Waarom &amp; waar', H + '#waarom'], ['Partners', 'partners.html']]
         .map(([t, h], i) => `<li><a href="${h}" style="--i:${i}">${t}</a></li>`).join('')}
     </ol>
     <aside>
@@ -55,7 +74,7 @@
   <footer class="ftr">
     <div class="wrap">
       <div class="ftr-top">
-        <div class="ftr-cta"><h2 class="h2">Tot op<br>de Kruger.</h2><a class="btn btn--paper" href="${H}#tickets">Bestel tickets ${ICON.arrow}</a></div>
+        <div class="ftr-cta"><h2 class="h2">Tot op<br>de Kruger.</h2></div>
         <div><h3>Festival</h3><ul><li><a href="${H}#lineup">Line-up</a></li><li><a href="programma.html">Programma</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="${H}#waarom">Waarom &amp; waar</a></li></ul></div>
         <div><h3>Praktisch</h3><ul><li>Stationsstraat 82, 9900 Eeklo</li><li>15 &amp; 16 mei 2027</li><li><a href="https://kaaifeesten.be" target="_blank" rel="noopener">kaaifeesten.be</a></li></ul></div>
         <div><h3>Volg ons</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul></div>
@@ -115,11 +134,11 @@
     '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M0 0H100A50 50 0 0 1 0 0ZM0 100A50 50 0 0 1 100 100Z"/></svg>'
   ];
   let cardN = 0;
-  const card = a => { const n = cardN++; return `<button class="card kc rv" data-slug="${a.slug}" data-day="${a.day}" data-shape="${n % 4}" aria-label="${a.name}, ${days[a.day].long}. Meer info">
-      <span class="kc-top"><span class="kc-logo"><svg viewBox="0 0 120 120" aria-hidden="true">${TILES}</svg>Krugerfestival</span><span class="kc-kick">Line-up / 2027</span></span>
-      <span class="kc-art"><i class="kc-motif">${MOTIFS[n % MOTIFS.length]}</i><img src="${photo(a)}" alt="" loading="lazy" draggable="false" onerror="this.remove()"></span>
+  const card = a => { const n = cardN++; return `<button class="card kc rv" data-slug="${a.slug}" data-day="${a.day}" data-shape="${n % 4}" data-len="${a.name.length >= 20 ? 'l' : a.name.length >= 12 ? 'm' : 's'}" aria-label="${a.name}, ${days[a.day].long}. Meer info">
+      <span class="kc-top"><span class="kc-logo"><svg viewBox="0 0 120 120" aria-hidden="true">${TILES}</svg>Krugerfestival</span></span>
+      <span class="kc-art"><i class="kc-motif">${MOTIFS[n % MOTIFS.length]}</i><img src="${photo(a)}"${foc(a)} alt="" loading="lazy" draggable="false" onerror="this.remove()"></span>
       <span class="card-b"><span class="card-row"><span class="card-name">${a.name}</span><i class="plus">${ICON.plus}</i></span>${a.sub || a.guestOf ? `<span class="card-sub">${a.sub || 'gast bij ' + bySlug[a.guestOf].name}</span>` : ''}
-        <span class="kc-meta"><span><small>Wanneer</small>${days[a.day].short} 2027</span><span><small>Waar</small>De Kruger, Eeklo</span></span></span>
+        <span class="kc-meta"><span><small>Wanneer</small>${days[a.day].short} 2027</span></span></span>
     </button>`; };
 
   const knownFirst = l => [...l.filter(a => !a.hidden), ...l.filter(a => a.hidden)];
@@ -165,13 +184,13 @@
     const spId = L.spotify && (L.spotify.match(/artist\/([A-Za-z0-9]+)/) || [])[1];
     lb.innerHTML = `<div class="lb-in">
       <button class="lb-x" aria-label="Sluiten">${ICON.x}</button>
-      <div class="lb-img"><img src="${photo(a)}" alt="${a.name}" onerror="this.remove()"></div>
+      <div class="lb-img"><img src="${photo(a)}"${foc(a)} alt="${a.name}" onerror="this.remove()"></div>
       <div class="lb-body">
         <div class="lb-tags">${tag(a, 'tag--blue')}${a.sub ? `<span class="tag">${a.sub}</span>` : ''}${a.guestOf ? `<span class="tag">gast bij ${bySlug[a.guestOf].name}</span>` : ''}</div>
         <h2 class="lb-name">${a.name}</h2>
         <p class="lb-bio">${a.bio}</p>
-        ${a.guests ? `<div><h4>Gasten</h4><div class="guests">${a.guests.map(s => `<button class="guest" data-slug="${s}"><img src="${photo(bySlug[s])}" alt=""><span>${bySlug[s].name}</span></button>`).join('')}</div></div>` : ''}
-        ${a.guestOf ? `<div><h4>Staat op het podium met</h4><div class="guests"><button class="guest" data-slug="${a.guestOf}"><img src="${photo(bySlug[a.guestOf])}" alt=""><span>${bySlug[a.guestOf].name}</span></button></div></div>` : ''}
+        ${a.guests ? `<div><h4>Gasten</h4><div class="guests">${a.guests.map(s => `<button class="guest" data-slug="${s}"><img src="${photo(bySlug[s])}"${foc(bySlug[s])} alt=""><span>${bySlug[s].name}</span></button>`).join('')}</div></div>` : ''}
+        ${a.guestOf ? `<div><h4>Staat op het podium met</h4><div class="guests"><button class="guest" data-slug="${a.guestOf}"><img src="${photo(bySlug[a.guestOf])}"${foc(bySlug[a.guestOf])} alt=""><span>${bySlug[a.guestOf].name}</span></button></div></div>` : ''}
         ${soc || sp ? `<div><h4>Volg &amp; luister</h4><div class="socials">${sp}${soc}</div></div>` : ''}
         ${acts ? `<div><h4>De acts</h4><div class="guests">${acts}</div></div>` : ''}
         ${a.credit ? `<p style="font-size:13px;color:var(--ink-2)">${a.credit}</p>` : ''}
@@ -225,7 +244,30 @@
   const mq = $('#marq');
   if (mq) { const names = artists.filter(a => !a.hidden).map(a => `<span>${a.name}</span><span>?</span>`).join(''); mq.innerHTML = names + names; }
   const pg = $('#partners-grid');
-  if (pg) pg.innerHTML = partners.map((p, i) => `<div style="--i:${i}"><span>${p}</span></div>`).join('');
+  const EXT = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14 14.5 5.5M7.5 5.5h7v7"/></svg>';
+  const pIn = p => `<span>${p.logo ? `<img src="${p.logo}" alt="${p.name}" loading="lazy">` : p.name}</span>`;
+  if (pg) pg.innerHTML = partners.map((p, i) =>
+    p.info ? `<button class="partner" data-p="${i}" style="--i:${i}" aria-label="${p.name}, meer info">${pIn(p)}<i>${ICON.plus}</i></button>`
+    : p.url ? `<a class="partner" href="${p.url}" target="_blank" rel="noopener" style="--i:${i}" aria-label="${p.name}, website opent in een nieuw venster">${pIn(p)}<i>${EXT}</i></a>`
+    : `<div class="partner" style="--i:${i}">${pIn(p)}</div>`).join('');
+  $$('[data-sponsor]').forEach(el => { el.href = sponsorUrl; });
+  if (pg) pg.addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]'); if (!b) return;
+    const p = partners[+b.dataset.p];
+    const box = document.getElementById('lb');
+    box.innerHTML = `<div class="lb-in lb-in--p">
+      <button class="lb-x" aria-label="Sluiten">${ICON.x}</button>
+      <div class="lb-body">
+        <div class="lb-tags"><span class="tag tag--blue">Partner</span></div>
+        ${p.logo ? `<img class="lb-plogo" src="${p.logo}" alt="">` : ''}
+        <h2 class="lb-name">${p.name}</h2>
+        <p class="lb-bio">${p.info}</p>
+        ${p.url ? `<a class="btn btn--blue" href="${p.url}" target="_blank" rel="noopener" style="align-self:flex-start">Bezoek de website ${EXT}</a>` : ''}
+      </div></div>`;
+    box.setAttribute('aria-label', p.name);
+    if (!box.open) box.showModal();
+    void box.offsetWidth; box.classList.add('open');
+  });
 
   /* ---------- patroon uit logo-tegels ---------- */
   const map = $('#pattern');
