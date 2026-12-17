@@ -106,15 +106,21 @@
   /* ---------- kaarten ---------- */
   const tag = (a, cls = '') => `<span class="tag tag--${a.day} ${cls}">${days[a.day].short}</span>`;
   const SOON = 'Deze artiest wordt later bekendgemaakt';
-  const card = a => a.hidden ? `<div class="card card--hidden rv" data-day="${a.day}" role="group" aria-label="${SOON}, ${days[a.day].long}">
-      <img src="${photo(a)}" alt="${SOON}" loading="lazy" draggable="false" onerror="this.remove()">
-      ${tag(a)}
-      <span class="card-b"><span class="card-row"><span class="card-name">?</span></span></span>
-    </div>` : `<button class="card rv" data-slug="${a.slug}" data-day="${a.day}" aria-label="${a.name}, ${days[a.day].long}. Meer info">
-      <img src="${photo(a)}" alt="" loading="lazy" draggable="false" onerror="this.remove()">
-      ${tag(a)}
-      <span class="card-b"><span class="card-row"><i class="plus">${ICON.plus}</i><span class="card-name">${a.name}</span></span>${a.sub || a.guestOf ? `<span class="card-sub">${a.sub || 'gast bij ' + bySlug[a.guestOf].name}</span>` : ''}</span>
-    </button>`;
+  const MOTIFS = [
+    '<svg viewBox="0 0 100 100" fill="currentColor"><g transform="rotate(22 50 50)"><rect x="41" width="18" height="100"/><rect x="41" width="18" height="100" transform="rotate(45 50 50)"/><rect x="41" width="18" height="100" transform="rotate(90 50 50)"/><rect x="41" width="18" height="100" transform="rotate(135 50 50)"/></g></svg>',
+    '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 50V0A50 50 0 0 1 100 50ZM50 50H100A50 50 0 0 1 50 100ZM50 50V100A50 50 0 0 1 0 50ZM50 50H0A50 50 0 0 1 50 0Z"/></svg>',
+    '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M6 8A42 42 0 0 1 6 92ZM52 8A42 42 0 0 1 52 92Z"/></svg>',
+    '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9"><path d="M100 14A86 86 0 0 0 14 100M100 34A66 66 0 0 0 34 100M100 54A46 46 0 0 0 54 100M100 74A26 26 0 0 0 74 100"/></svg>',
+    '<svg viewBox="0 0 100 100" fill="currentColor"><circle cx="27" cy="27" r="25"/><circle cx="73" cy="27" r="25"/><circle cx="27" cy="73" r="25"/><circle cx="73" cy="73" r="25"/></svg>',
+    '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M0 0H100A50 50 0 0 1 0 0ZM0 100A50 50 0 0 1 100 100Z"/></svg>'
+  ];
+  let cardN = 0;
+  const card = a => { const n = cardN++; return `<button class="card kc rv" data-slug="${a.slug}" data-day="${a.day}" data-shape="${n % 4}" aria-label="${a.name}, ${days[a.day].long}. Meer info">
+      <span class="kc-top"><span class="kc-logo"><svg viewBox="0 0 120 120" aria-hidden="true">${TILES}</svg>Krugerfestival</span><span class="kc-kick">Line-up / 2027</span></span>
+      <span class="kc-art"><i class="kc-motif">${MOTIFS[n % MOTIFS.length]}</i><img src="${photo(a)}" alt="" loading="lazy" draggable="false" onerror="this.remove()"></span>
+      <span class="card-b"><span class="card-row"><span class="card-name">${a.name}</span><i class="plus">${ICON.plus}</i></span>${a.sub || a.guestOf ? `<span class="card-sub">${a.sub || 'gast bij ' + bySlug[a.guestOf].name}</span>` : ''}
+        <span class="kc-meta"><span><small>Wanneer</small>${days[a.day].short} 2027</span><span><small>Waar</small>De Kruger, Eeklo</span></span></span>
+    </button>`; };
 
   const knownFirst = l => [...l.filter(a => !a.hidden), ...l.filter(a => a.hidden)];
   const rail = $('#rail');
@@ -225,12 +231,16 @@
   const map = $('#pattern');
   if (map) {
     let seed = 1927; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    const cols = 8, rows = 6, s = 60, pal = ['#4353E0', '#2F3DCC', '#7B88F8', '#232CB8', '#FFD2B3'];
+    const cols = 8, rows = 6, s = 60, pal = ['#3F51E7', '#303FD1', '#7986FD', '#2835C5', '#C5CAFF'];
     let out = '';
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const x = c * s, y = r * s, k = Math.floor(rnd() * 7), f = pal[Math.floor(rnd() * (rnd() < .12 ? 5 : 4))];
+      const x = c * s, y = r * s, k = Math.floor(rnd() * 11), f = pal[Math.floor(rnd() * (rnd() < .12 ? 5 : 4))];
       const d = [`M${x} ${y + s}V${y}A${s} ${s} 0 0 1 ${x + s} ${y + s}Z`, `M${x} ${y}H${x + s}A${s} ${s} 0 0 1 ${x} ${y + s}Z`, `M${x} ${y}H${x + s}V${y + s}A${s} ${s} 0 0 1 ${x} ${y}Z`, `M${x + s} ${y}V${y + s}H${x}A${s} ${s} 0 0 1 ${x + s} ${y}Z`, `M${x} ${y}h${s}v${s}h${-s}Z`][k];
       if (d) out += `<path d="${d}" fill="${f}"/>`;
+      else if (k === 6) for (let i = 0; i < 5; i++) out += `<rect x="${x}" y="${y + i * 13.2}" width="${s}" height="7.2" fill="${f}"/>`;
+      else if (k === 7) out += `<g fill="none" stroke="${f}" stroke-width="6">${[52, 38, 24, 10].map(q => `<path d="M${x + s} ${y + s - q}A${q} ${q} 0 0 0 ${x + s - q} ${y + s}"/>`).join('')}</g>`;
+      else if (k === 8) out += `<g fill="${f}">${[[15.500, 15.500], [44.500, 15.500], [15.500, 44.500], [44.500, 44.500]].map(q => `<circle cx="${x + q[0]}" cy="${y + q[1]}" r="14.500"/>`).join('')}</g>`;
+      else if (k === 9) out += `<g fill="${f}" transform="translate(${x + 30} ${y + 30})">${[0, 45, 90, 135].map(q => `<rect x="-5.500" y="-28" width="11" height="56" transform="rotate(${q})"/>`).join('')}</g>`;
     }
     map.innerHTML = `<svg viewBox="0 0 ${cols * s} ${rows * s}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${out}</svg>`;
   }
