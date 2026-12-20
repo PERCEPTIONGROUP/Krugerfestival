@@ -617,3 +617,15 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
   .t-ico{width:44px;height:44px}
 }
 @media (max-width:640px){.spons-act .btn{white-space:nowrap;font-size:14.5px;padding-inline:14px;gap:8px}}
+
+/* nog niet bekendgemaakt / zonder foto: enkel geometrie */
+.kc-ph{position:absolute;left:0;top:6%;width:66%;height:94%;z-index:1;overflow:hidden;background:var(--b3);display:grid;place-items:center}
+.kc-ph .mark{width:62%;height:auto}
+[data-shape="0"] .kc-ph{border-top-left-radius:999px}
+[data-shape="1"] .kc-ph{border-radius:999px 999px 0 0;left:6%;width:62%}
+[data-shape="2"] .kc-ph{border-top-right-radius:999px}
+[data-shape="3"] .kc-ph{border-radius:0 0 999px 0;top:0}
+.card--hidden .kc-ph .mark{opacity:.35}
+.lb-ph{position:absolute;inset:0;display:grid;place-items:center;background:var(--navy)}
+.lb-ph .mark{width:min(56%,260px);height:auto}
+.ticket .t-price .t-soon{font-size:clamp(30px,3vw,40px);line-height:1.1;letter-spacing:-.03em}

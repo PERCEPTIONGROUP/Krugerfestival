@@ -134,10 +134,10 @@
     '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M0 0H100A50 50 0 0 1 0 0ZM0 100A50 50 0 0 1 100 100Z"/></svg>'
   ];
   let cardN = 0;
-  const card = a => { const n = cardN++; return `<button class="card kc rv" data-slug="${a.slug}" data-day="${a.day}" data-shape="${n % 4}" data-len="${a.name.length >= 20 ? 'l' : a.name.length >= 12 ? 'm' : 's'}" aria-label="${a.name}, ${days[a.day].long}. Meer info">
+  const card = a => { const n = cardN++; return `<button class="card kc rv${a.hidden ? ' card--hidden' : ''}"${a.hidden ? ' tabindex="-1"' : ''} data-slug="${a.slug}" data-day="${a.day}" data-shape="${n % 4}" data-len="${a.name.length >= 20 ? 'l' : a.name.length >= 12 ? 'm' : 's'}" aria-label="${a.hidden ? `Nog niet bekendgemaakt, ${days[a.day].long}` : `${a.name}, ${days[a.day].long}. Meer info`}">
       <span class="kc-top"><span class="kc-logo"><svg viewBox="0 0 120 120" aria-hidden="true">${TILES}</svg>Krugerfestival</span></span>
-      <span class="kc-art"><i class="kc-motif">${MOTIFS[n % MOTIFS.length]}</i><img src="${photo(a)}"${foc(a)} alt="" loading="lazy" draggable="false" onerror="this.remove()"></span>
-      <span class="card-b"><span class="card-row"><span class="card-name">${a.name}</span><i class="plus">${ICON.plus}</i></span>${a.sub || a.guestOf ? `<span class="card-sub">${a.sub || 'gast bij ' + bySlug[a.guestOf].name}</span>` : ''}
+      <span class="kc-art"><i class="kc-motif">${MOTIFS[n % MOTIFS.length]}</i>${a.hidden || a.noPhoto ? `<span class="kc-ph">${MARK}</span>` : `<img src="${photo(a)}"${foc(a)} alt="" loading="lazy" draggable="false" onerror="this.remove()">`}</span>
+      <span class="card-b"><span class="card-row"><span class="card-name">${a.name}</span>${a.hidden ? '' : `<i class="plus">${ICON.plus}</i>`}</span>${a.sub || a.guestOf ? `<span class="card-sub">${a.sub || 'gast bij ' + bySlug[a.guestOf].name}</span>` : ''}
         <span class="kc-meta"><span><small>Wanneer</small>${days[a.day].short} 2027</span></span></span>
     </button>`; };
 
@@ -184,7 +184,7 @@
     const spId = L.spotify && (L.spotify.match(/artist\/([A-Za-z0-9]+)/) || [])[1];
     lb.innerHTML = `<div class="lb-in">
       <button class="lb-x" aria-label="Sluiten">${ICON.x}</button>
-      <div class="lb-img"><img src="${photo(a)}"${foc(a)} alt="${a.name}" onerror="this.remove()"></div>
+      <div class="lb-img">${a.noPhoto ? `<span class="lb-ph">${MARK}</span>` : `<img src="${photo(a)}"${foc(a)} alt="${a.name}" onerror="this.remove()">`}</div>
       <div class="lb-body">
         <div class="lb-tags">${tag(a, 'tag--blue')}${a.sub ? `<span class="tag">${a.sub}</span>` : ''}${a.guestOf ? `<span class="tag">gast bij ${bySlug[a.guestOf].name}</span>` : ''}</div>
         <h2 class="lb-name">${a.name}</h2>
@@ -223,7 +223,7 @@
   const slides = $('#slides');
   if (slides) {
     const fallback = () => {
-      const list = ['les-truttes', 'maksim', 'mamas-jasje'];
+      const list = ['bart-peeters'];
       slides.innerHTML = list.map(s => `<i style="background-image:url(assets/artists/${s}.jpg)"></i>`).join('');
       const els = $$('i', slides); let n = 0; els[0].classList.add('on');
       setInterval(() => { els[n].classList.remove('on'); n = (n + 1) % els.length; els[n].classList.add('on'); }, 4500);
