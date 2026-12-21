@@ -59,7 +59,7 @@
   </header>
   <nav class="menu" id="menu" aria-label="Hoofdmenu">
     <ol>
-      ${[['Home', 'index.html'], ['Line-up', H + '#lineup'], ['Programma', 'programma.html'], ['Tickets', H + '#tickets'], ['Waarom &amp; waar', H + '#waarom'], ['Sponsors', 'sponsors.html'], ['Contact', 'contact.html']]
+      ${[['Home', 'index.html'], ['Line-up', 'lineup.html'], ['Tickets', H + '#tickets'], ['Waarom &amp; waar', H + '#waarom'], ['Sponsors', 'sponsors.html'], ['Contact', 'contact.html']]
         .map(([t, h], i) => `<li><a href="${h}" style="--i:${i}">${t}</a></li>`).join('')}
     </ol>
     <aside>
@@ -75,7 +75,7 @@
     <div class="wrap">
       <div class="ftr-top">
         <div class="ftr-cta"><h2 class="h2">Tot in<br>het Krugercenter.</h2></div>
-        <div><h3>Festival</h3><ul><li><a href="${H}#lineup">Line-up</a></li><li><a href="programma.html">Programma</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="${H}#waarom">Waarom &amp; waar</a></li><li><a href="sponsors.html">Sponsors</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Festival</h3><ul><li><a href="lineup.html">Line-up</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="${H}#waarom">Waarom &amp; waar</a></li><li><a href="sponsors.html">Sponsors</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h3>Praktisch</h3><ul><li>Stationsstraat 82, 9900 Eeklo</li><li>15 &amp; 16 mei 2027</li><li><a href="mailto:info@krugerfestival.be">info@krugerfestival.be</a></li><li><a href="https://kaaifeesten.be" target="_blank" rel="noopener">kaaifeesten.be</a></li></ul></div>
         <div><h3>Volg ons</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul></div>
       </div>
@@ -145,7 +145,7 @@
   const rail = $('#rail');
   if (rail) {
     rail.innerHTML = knownFirst(artists.filter(a => a.home)).map(card).join('') +
-      `<a class="card card--all" href="programma.html"><span class="all-b"><b>Bekijk<br>iedereen</b><i class="plus">${ICON.arrow}</i></span></a>`;
+      `<a class="card card--all" href="lineup.html"><span class="all-b"><b>Bekijk<br>iedereen</b><i class="plus">${ICON.arrow}</i></span></a>`;
     // filters
     $$('.chip').forEach(c => c.addEventListener('click', () => {
       $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
