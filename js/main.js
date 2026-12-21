@@ -170,7 +170,7 @@
     rail.addEventListener('pointerenter', e => e.pointerType === 'mouse' && cur.classList.add('on'));
     rail.addEventListener('pointerleave', () => cur.classList.remove('on'));
   }
-  $$('[data-grid]').forEach(g => { g.innerHTML = artists.filter(a => !a.hidden).map(card).join('') +
+  $$('[data-grid]').forEach(g => { g.innerHTML = artists.filter(a => !a.hidden && (g.dataset.grid === 'all' || a.day === g.dataset.grid)).map(card).join('') +
     `<div class="card card--all card--soon"><span class="all-b"><b>Binnenkort<br>meer</b></span><span class="soon-t">Nieuwe namen volgen. Hou de site en onze socials in de gaten.</span></div>`; });
 
   /* ---------- lightbox ---------- */
