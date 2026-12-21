@@ -53,7 +53,8 @@ window.KF = {
     { name: 'Sparrenhof BV', logo: 'sparrenhof.png', url: 'https://feestzaalsparrenhof.be/' },
     { name: 'Garage Ghyselinck BV', logo: 'garage-ghyselinck.png' },
     { name: 'Kantoor Van De Woestijne - De Boever', logo: 'van-de-woestijne.png' },
-    { name: 'Flanders Fruit', logo: 'flanders-fruit.svg' }
+    { name: 'Flanders Fruit', logo: 'flanders-fruit.svg' },
+    { name: 'Studio Perception', logo: 'studio-perception.svg', url: 'https://www.studio-perception.be' }
   ],
   sponsorUrl: 'contact.html?onderwerp=brochure'
 };
