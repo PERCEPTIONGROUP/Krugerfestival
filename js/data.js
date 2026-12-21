@@ -31,11 +31,11 @@ window.KF = {
   /* Per partner: name (verplicht), url (website), info (korte tekst), logo (pad naar afbeelding).
      Met info opent een venster; met alleen url gaat de klik rechtstreeks naar de website. */
   partners: [
-    { name: 'Steyaert-Heene', logo: 'assets/partners/steyaert-heene.png' },
-    { name: 'Adrem Keukens', logo: 'assets/partners/adrem-keukens.png' },
-    { name: 'Leonidas', logo: 'assets/partners/leonidas.png' },
+    { name: 'Steyaert-Heene', url: 'https://www.steyaertheene.be/', logo: 'assets/partners/steyaert-heene.png' },
+    { name: 'Adrem Keukens', url: 'https://www.adremkeukens.be/', logo: 'assets/partners/adrem-keukens.svg' },
+    { name: 'Leonidas', url: 'https://www.leonidas.com/', logo: 'assets/partners/leonidas.png' },
     { name: 'Hubo', logo: 'assets/partners/hubo.png' },
-    { name: 'Stad Eeklo', url: 'https://www.eeklo.be', info: 'Krugerfestival vindt plaats op de Kruger, in het hart van Eeklo.' },
+    { name: 'Stad Eeklo', url: 'https://www.eeklo.be', logo: 'assets/partners/stad-eeklo.png', info: 'Krugerfestival vindt plaats op de Kruger, in het hart van Eeklo.' },
     { name: 'Christiaens' },
     { name: 'Van Steenberge' },
     { name: 'Flandria' },
