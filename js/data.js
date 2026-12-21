@@ -41,7 +41,7 @@ window.KF = {
   sponsors: [
     { name: 'Brouwerij Van Steenberge NV', logo: 'van-steenberge.svg' },
     { name: 'Flandria Drinks BV', logo: 'flandria-drinks.png' },
-    { name: '3T Services', logo: '3t-services.png', url: 'https://3tservices.be/' },
+    { name: '3T Team', logo: '3t-team.png', url: 'https://www.3tteam.be/' },
     { name: 'Victor Buyck Steel Construction NV', logo: 'victor-buyck.png' },
     { name: 'De Sutter A. en Zoon NV', logo: 'de-sutter.png', url: 'https://desutter-man.be/' },
     { name: 'Optiek Matuszczak', logo: 'matuszczak.png' },
