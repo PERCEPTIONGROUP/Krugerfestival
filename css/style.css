@@ -695,3 +695,4 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
 .ct-sel select:hover{box-shadow:inset 0 0 0 1.5px var(--b2)}.ct-sel select:focus{outline:0;box-shadow:inset 0 0 0 2px var(--b2)}
 .ct-form:has([value=brochure]:checked) .ct-opt{display:none}
 .card--soon{cursor:default;justify-content:space-between;background:var(--b3)}.card--soon:hover{background:var(--b3)}.soon-t{font-size:15px;line-height:1.4;color:var(--b100);max-width:24ch;order:-1}
+.card--all:not(.card--soon){justify-content:center;align-items:center;text-align:center}.card--all:not(.card--soon) .all-b{flex-direction:column;align-items:center;gap:18px}
