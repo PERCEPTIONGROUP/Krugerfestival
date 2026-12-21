@@ -144,8 +144,8 @@
   const knownFirst = l => [...l.filter(a => !a.hidden), ...l.filter(a => a.hidden)];
   const rail = $('#rail');
   if (rail) {
-    rail.innerHTML = knownFirst(artists.filter(a => a.home)).map(card).join('') +
-      `<a class="card card--all" href="lineup.html"><span class="all-b"><b>Bekijk<br>iedereen</b><i class="plus">${ICON.arrow}</i></span></a>`;
+    rail.innerHTML = artists.filter(a => !a.hidden).map(card).join('') +
+      `<a class="card card--all" href="lineup.html"><span class="all-b"><b>Bekijk alle<br>artiesten</b><i class="plus">${ICON.arrow}</i></span></a>`;
     // filters
     $$('.chip').forEach(c => c.addEventListener('click', () => {
       $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
@@ -170,7 +170,8 @@
     rail.addEventListener('pointerenter', e => e.pointerType === 'mouse' && cur.classList.add('on'));
     rail.addEventListener('pointerleave', () => cur.classList.remove('on'));
   }
-  $$('[data-grid]').forEach(g => { g.innerHTML = knownFirst(artists.filter(a => a.day === g.dataset.grid)).map(card).join(''); });
+  $$('[data-grid]').forEach(g => { g.innerHTML = artists.filter(a => !a.hidden).map(card).join('') +
+    `<div class="card card--all card--soon"><span class="all-b"><b>Binnenkort<br>meer</b></span><span class="soon-t">Nieuwe namen volgen. Hou de site en onze socials in de gaten.</span></div>`; });
 
   /* ---------- lightbox ---------- */
   const lb = $('#lb');
