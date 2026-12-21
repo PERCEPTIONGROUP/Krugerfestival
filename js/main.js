@@ -59,13 +59,13 @@
   </header>
   <nav class="menu" id="menu" aria-label="Hoofdmenu">
     <ol>
-      ${[['Home', 'index.html'], ['Line-up', H + '#lineup'], ['Programma', 'programma.html'], ['Tickets', H + '#tickets'], ['Waarom &amp; waar', H + '#waarom'], ['Sponsors', 'sponsors.html']]
+      ${[['Home', 'index.html'], ['Line-up', H + '#lineup'], ['Programma', 'programma.html'], ['Tickets', H + '#tickets'], ['Waarom &amp; waar', H + '#waarom'], ['Sponsors', 'sponsors.html'], ['Contact', 'contact.html']]
         .map(([t, h], i) => `<li><a href="${h}" style="--i:${i}">${t}</a></li>`).join('')}
     </ol>
     <aside>
       ${MARK_LIGHT}
       <div><small>Wanneer</small><p>Zaterdag 15 &amp; zondag 16 mei 2027</p></div>
-      <div><small>Waar</small><p>Het Krügercenter, Eeklo</p></div>
+      <div><small>Waar</small><p>Het Krugercenter, Eeklo</p></div>
       <a class="btn btn--paper" href="${H}#tickets" style="align-self:flex-start">Bestel tickets ${ICON.arrow}</a>
     </aside>
   </nav>`;
@@ -74,9 +74,9 @@
   <footer class="ftr">
     <div class="wrap">
       <div class="ftr-top">
-        <div class="ftr-cta"><h2 class="h2">Tot in<br>het Krügercenter.</h2></div>
-        <div><h3>Festival</h3><ul><li><a href="${H}#lineup">Line-up</a></li><li><a href="programma.html">Programma</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="${H}#waarom">Waarom &amp; waar</a></li><li><a href="sponsors.html">Sponsors</a></li></ul></div>
-        <div><h3>Praktisch</h3><ul><li>Stationsstraat 82, 9900 Eeklo</li><li>15 &amp; 16 mei 2027</li><li><a href="https://kaaifeesten.be" target="_blank" rel="noopener">kaaifeesten.be</a></li></ul></div>
+        <div class="ftr-cta"><h2 class="h2">Tot in<br>het Krugercenter.</h2></div>
+        <div><h3>Festival</h3><ul><li><a href="${H}#lineup">Line-up</a></li><li><a href="programma.html">Programma</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="${H}#waarom">Waarom &amp; waar</a></li><li><a href="sponsors.html">Sponsors</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Praktisch</h3><ul><li>Stationsstraat 82, 9900 Eeklo</li><li>15 &amp; 16 mei 2027</li><li><a href="mailto:info@krugerfestival.be">info@krugerfestival.be</a></li><li><a href="https://kaaifeesten.be" target="_blank" rel="noopener">kaaifeesten.be</a></li></ul></div>
         <div><h3>Volg ons</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul></div>
       </div>
       <div class="ftr-word" aria-hidden="true"><span data-fit>Krugerfestival</span></div>
@@ -255,7 +255,6 @@
   if (pg) pg.innerHTML = partners.map(sp).join('');
   const sg = $('#sponsors-grid');
   if (sg) sg.innerHTML = sponsors.map(sp).join('');
-  $$('[data-sponsor]').forEach(el => { el.href = sponsorUrl; });
 
   /* ---------- patroon uit logo-tegels ---------- */
   const map = $('#pattern');

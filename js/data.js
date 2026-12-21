@@ -15,7 +15,7 @@ window.KF = {
     {
       slug: 'average-rob', focus: [45, 35], name: 'Average Rob', day: 'zo', home: true,
       sub: 'DJ-set',
-      bio: 'Average Rob komt naar het Krügercenter met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
+      bio: 'Average Rob komt naar het Krugercenter met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
       links: {"website": "https://averagerob.com/", "instagram": "https://www.instagram.com/averagerob/"}
     },
     { slug: 'binnenkort-1', name: '?', day: 'za', hidden: true, home: true },
@@ -41,19 +41,19 @@ window.KF = {
   sponsors: [
     { name: 'Brouwerij Van Steenberge NV', logo: 'van-steenberge.svg' },
     { name: 'Flandria Drinks BV', logo: 'flandria-drinks.png' },
-    { name: '3T Services' },
+    { name: '3T Services', url: 'https://3tservices.be/' },
     { name: 'Victor Buyck Steel Construction NV', logo: 'victor-buyck.png' },
-    { name: 'De Sutter A. en Zoon NV' },
+    { name: 'De Sutter A. en Zoon NV', url: 'https://desutter-man.be/' },
     { name: 'Optiek Matuszczak', logo: 'matuszczak.png' },
     { name: 'Hubo Eeklo', logo: 'hubo.png' },
     { name: 'Smet Uitvaart BV' },
     { name: 'Publi Taptoe NV', logo: 'taptoe.png' },
-    { name: 'DD Projectbouw BV', logo: 'dd-projectbouw.jpg' },
-    { name: 'Rouwcentrum Tieberghien BV' },
-    { name: 'Sparrenhof BV' },
-    { name: 'Garage Ghyselinck BV', logo: 'garage-ghyselinck.jpg' },
+    { name: 'DD Projectbouw BV', logo: 'dd-projectbouw.png' },
+    { name: 'Rouwcentrum Tieberghien BV', logo: 'tieberghien.png', url: 'https://www.rouwcentrum-tieberghien.be/' },
+    { name: 'Sparrenhof BV', logo: 'sparrenhof.png', url: 'https://feestzaalsparrenhof.be/' },
+    { name: 'Garage Ghyselinck BV', logo: 'garage-ghyselinck.png' },
     { name: 'Kantoor Van De Woestijne - De Boever BV' },
     { name: 'Flanders Fruit', logo: 'flanders-fruit.svg' }
   ],
-  sponsorUrl: 'https://kaaifeesten.be/contact'
+  sponsorUrl: 'contact.html?onderwerp=brochure'
 };

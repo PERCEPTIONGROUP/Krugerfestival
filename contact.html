@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · Krugerfestival · 15 &amp; 16 mei 2027</title>
+<meta name="description" content="Contacteer Krugerfestival: een vraag, de sponsorbrochure, sponsor worden of pers. Mail naar info@krugerfestival.be.">
+<meta name="theme-color" content="#2F3DCC">
+<link rel="icon" href="assets/logo-loop.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Host+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=35">
+<script>(function(c){c.add('intro-on');if(sessionStorage.getItem('kf-seen'))c.add('intro-fast')})(document.documentElement.classList)</script>
+</head>
+<body>
+<div class="tx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="intro" aria-hidden="true"><div class="intro-in">
+  <svg viewBox="0 0 120 120"><path d="M0 60V0A60 60 0 0 1 60 60Z" fill="#4353E0"/><path d="M60 0H120A60 60 0 0 1 60 60Z" fill="#2F3DCC"/><rect y="60" width="60" height="60" fill="#1B22A8"/><path d="M60 60H120V120A60 60 0 0 1 60 60Z" fill="#7B88F8"/></svg>
+</div></div>
+<div id="chrome"></div>
+
+<main>
+  <section class="wrap page-head">
+    <p class="eyebrow fade">Contact</p>
+    <h1 class="hero-title" style="font-size:clamp(56px,10vw,180px)"><span>Zeg het<br>maar <b>gerust</b>.</span></h1>
+    <p class="lede fade" style="--d:1">Een vraag, de sponsorbrochure of een idee? Kies je onderwerp en stuur ons een bericht. We antwoorden zo snel mogelijk.</p>
+  </section>
+  <section class="wrap ct" style="padding-bottom:clamp(88px,11vw,168px)">
+    <form class="ct-form rv" id="ct-form" novalidate>
+      <label class="ct-f ct-sel"><span class="ct-lbl">Waarover gaat het?</span>
+        <select name="onderwerp">
+          <option value="vraag">Algemene vraag</option>
+          <option value="tickets">Tickets</option>
+          <option value="brochure">Sponsorbrochure aanvragen</option>
+          <option value="sponsor">Sponsor worden</option>
+          <option value="pers">Pers &amp; media</option>
+        </select>
+      </label>
+      <div class="ct-fields">
+        <label class="ct-f"><span class="ct-lbl">Naam *</span><input name="naam" autocomplete="name" required></label>
+        <label class="ct-f"><span class="ct-lbl">E-mail *</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="ct-f"><span class="ct-lbl">Telefoon</span><input name="telefoon" type="tel" autocomplete="tel"></label>
+        <label class="ct-f ct-bedrijf"><span class="ct-lbl">Bedrijf <em>*</em></span><input name="bedrijf" autocomplete="organization"></label>
+        <label class="ct-f ct-full"><span class="ct-lbl">Bericht <em class="ct-opt">*</em></span><textarea name="bericht" rows="6"></textarea></label>
+      </div>
+      <p class="ct-err" id="ct-err" role="alert" hidden></p>
+      <div class="ct-act">
+        <button class="btn btn--blue" type="submit">Verstuur bericht <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></button>
+        <p class="ct-note">Je mailprogramma opent met je bericht klaar naar <a href="mailto:info@krugerfestival.be">info@krugerfestival.be</a>. Je hoeft het enkel nog te versturen.</p>
+      </div>
+    </form>
+    <aside class="ct-side rv" style="--d:1">
+      <div><p class="ct-lbl">Mail ons rechtstreeks</p><a class="ct-mail" href="mailto:info@krugerfestival.be">info@krugerfestival.be</a></div>
+      <div><p class="ct-lbl">Waar</p><p>Het Krugercenter<br>Stationsstraat 82, 9900 Eeklo</p></div>
+      <div><p class="ct-lbl">Wanneer</p><p>Zaterdag 15 &amp; zondag 16 mei 2027</p></div>
+      <a class="btn btn--line" href="sponsors.html" style="align-self:flex-start">Bekijk onze sponsors <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a>
+    </aside>
+  </section>
+</main>
+
+<script>
+(() => {
+  const f = document.getElementById('ct-form'), err = document.getElementById('ct-err');
+  const subj = { vraag: 'Vraag', tickets: 'Vraag over tickets', brochure: 'Aanvraag sponsorbrochure', sponsor: 'Sponsor worden', pers: 'Pers & media' };
+  const q = new URLSearchParams(location.search).get('onderwerp');
+  if (q && f.onderwerp.querySelector(`[value="${q}"]`)) f.onderwerp.value = q;
+  const sync = () => {
+    const t = f.onderwerp.value, biz = t === 'brochure' || t === 'sponsor';
+    f.classList.toggle('is-biz', biz);
+    f.bedrijf.required = biz;
+    f.bericht.required = t !== 'brochure';
+    f.bericht.placeholder = t === 'brochure' ? 'Optioneel: waar denk je aan?' : '';
+  };
+  f.addEventListener('change', sync); sync();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll('input,textarea,select')].find(el => !el.checkValidity());
+    f.querySelectorAll('.ct-f').forEach(l => l.classList.remove('bad'));
+    if (bad) {
+      bad.closest('.ct-f')?.classList.add('bad');
+      err.textContent = bad.type === 'email' && bad.value ? 'Vul een geldig e-mailadres in.' : 'Vul de verplichte velden in.';
+      err.hidden = false; bad.focus(); return;
+    }
+    err.hidden = true;
+    const t = f.onderwerp.value, v = n => f[n].value.trim();
+    const lines = [
+      `Onderwerp: ${subj[t]}`, '',
+      `Naam: ${v('naam')}`, `E-mail: ${v('email')}`,
+      v('telefoon') ? `Telefoon: ${v('telefoon')}` : null,
+      v('bedrijf') ? `Bedrijf: ${v('bedrijf')}` : null,
+      '', v('bericht') || (t === 'brochure' ? 'Graag ontvang ik de sponsorbrochure van Krugerfestival.' : '')
+    ].filter(x => x !== null);
+    const s = `${subj[t]} · Krugerfestival${v('bedrijf') ? ' · ' + v('bedrijf') : ''}`;
+    location.href = `mailto:info@krugerfestival.be?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  });
+})();
+</script>
+</main>
+
+<div id="footer"></div>
+<script src="js/data.js?v=15"></script>
+<script src="js/main.js?v=16"></script>
+</body>
+</html>
