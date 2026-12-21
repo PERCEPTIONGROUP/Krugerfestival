@@ -46,12 +46,11 @@
   /* ---------- gedeelde onderdelen ---------- */
   const here = location.pathname.split('/').pop() || 'index.html';
   const H = here === 'index.html' ? '' : 'index.html';
-  const LOOP = `<svg viewBox="0 0 168 120" role="img" aria-label="Kaaifeesten 100 jaar"><style>.kb{transform-origin:119px 60px;transform:scaleX(0);animation:kb 8s cubic-bezier(.7,0,.2,1) infinite}.kn{opacity:0;animation:kn 8s ease infinite}@keyframes kb{0%,37.500%{transform:scaleX(0)}45%,86%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}@keyframes kn{0%,43%{opacity:0;transform:translateX(-10px)}50%,80%{opacity:1;transform:translateX(0)}86%,100%{opacity:0;transform:translateX(-10px)}}</style><path d="M0 60V0A60 60 0 0 1 60 60Z" fill="#4353E0"/><path d="M60 0H120A60 60 0 0 1 60 60Z" fill="#2F3DCC"/><rect y="60" width="60" height="60" fill="#1B22A8"/><rect class="kb" x="119" y="60" width="49" height="60" fill="#7B88F8"/><path d="M60 60H120V120A60 60 0 0 1 60 60Z" fill="#7B88F8"/><g class="kn"><polygon points="106.700,78 101,78 95.700,81.500 95.700,87.500 100.200,84.600 100.200,102 106.700,102" fill="#fff"/><ellipse cx="119.100" cy="90" rx="6.200" ry="8.800" fill="none" stroke="#fff" stroke-width="6.400"/><ellipse cx="140.900" cy="90" rx="6.200" ry="8.800" fill="none" stroke="#fff" stroke-width="6.400"/></g></svg>`;
   const TICKET_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V6.500A1.500 1.500 0 0 1 4.500 5h15A1.500 1.500 0 0 1 21 6.500V9a3 3 0 0 0 0 6v2.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500V15a3 3 0 0 0 0-6z"/><path d="M14.500 5v14" stroke-dasharray="2 2.500"/></svg>';
 
   $('#chrome').outerHTML = `
   <header class="hdr">
-    <a class="brand" href="index.html" aria-label="Krugerfestival, home">${LOOP}</a>
+    <a class="brand" href="index.html" aria-label="Krugerfestival, home"><img src="assets/krugerfestival-logo.svg" alt="" width="634" height="200"></a>
     <div class="hdr-shadow"><div class="hdr-act">
       <a class="b-tix" href="${H}#tickets">${TICKET_ICO}<span>Tickets</span></a>
       <button class="b-menu" aria-expanded="false" aria-controls="menu"><i class="burger"></i><span>Menu</span></button>
