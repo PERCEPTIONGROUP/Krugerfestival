@@ -631,3 +631,28 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
 .ticket .t-price .t-soon{font-size:clamp(30px,3vw,40px);line-height:1.1;letter-spacing:-.03em}
 
 .partners>* img{mix-blend-mode:multiply;max-width:min(150px,80%);max-height:72px}
+
+/* ---------- sponsors (Quentin): tegels, grote/kleine grid, doorlopende logoband ---------- */
+.sp{background:var(--paper);height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 20px;font:600 17px/1.15 var(--display);letter-spacing:-.01em;color:var(--ink-2);transition:background .25s,color .25s}
+.sp:hover{background:var(--paper-2);color:var(--b2)}
+.partners .sp img,.logos .sp img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;mix-blend-mode:multiply}
+.partners--big{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;background:none;border:0;border-radius:0;overflow:visible}
+.partners--big .sp{flex:0 1 calc((100% - 32px)/3);border:1px solid var(--line);border-radius:var(--r);height:clamp(150px,14vw,210px);padding:clamp(24px,3vw,44px);font-size:clamp(20px,1.8vw,26px)}
+.partners--small{grid-template-columns:repeat(5,1fr)}
+.partners--small .sp{height:96px;font-size:15px}
+.partners .sp>*{display:block;opacity:0;transform:translateY(10px);transition:opacity .6s var(--out),transform .6s var(--out);transition-delay:calc(var(--i,0)*.035s + .1s)}
+.partners.in .sp>*{opacity:1;transform:none}
+.logos{display:flex;overflow:hidden;border-block:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logos-in{display:flex;flex:none;min-width:100%;justify-content:space-around;animation:logos 32s linear infinite}
+.logos:hover .logos-in{animation-play-state:paused}
+.logos .sp{flex:none;width:clamp(180px,17vw,260px);height:clamp(112px,10vw,150px);background:transparent;padding:16px 24px}
+@keyframes logos{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.logos-in{animation:none}.logos{flex-wrap:wrap}}
+.sponsors-sub{margin-top:clamp(56px,7vw,96px)}
+@media (max-width:1024px){.partners--big .sp{flex-basis:calc((100% - 16px)/2)}.partners--small{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.partners--small{grid-template-columns:repeat(2,1fr)}.logos .sp{width:150px;height:96px}}
+.partners>.sp,.logos>.logos-in>.sp{display:flex;align-items:center;justify-content:center;min-height:0}
+.partners>.sp>*,.logos .sp>*{max-width:100%;max-height:100%;min-height:0}
+.partners--small>.sp{padding:18px 22px}
+.partners .sp img,.logos .sp img{width:100%;height:100%}
+.ftr .ftr-cta .h2{color:var(--paper)}

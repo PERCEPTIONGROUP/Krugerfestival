@@ -15,7 +15,7 @@ window.KF = {
     {
       slug: 'average-rob', focus: [45, 35], name: 'Average Rob', day: 'zo', home: true,
       sub: 'DJ-set',
-      bio: 'Average Rob komt naar de Kruger met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
+      bio: 'Average Rob komt naar het Krügercenter met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
       links: {"website": "https://averagerob.com/", "instagram": "https://www.instagram.com/averagerob/"}
     },
     { slug: 'binnenkort-1', name: '?', day: 'za', hidden: true, home: true },
@@ -30,27 +30,30 @@ window.KF = {
   // Placeholders: sponsors van De Kaaifeesten (kaaifeesten.be)
   /* Per partner: name (verplicht), url (website), info (korte tekst), logo (pad naar afbeelding).
      Met info opent een venster; met alleen url gaat de klik rechtstreeks naar de website. */
+  // Logo's in assets/sponsors/. partners = hoofdsponsors (logoband + groot op sponsors.html), sponsors = de rest.
   partners: [
-    { name: 'Steyaert-Heene', url: 'https://www.steyaertheene.be/', logo: 'assets/partners/steyaert-heene.png' },
-    { name: 'Adrem Keukens', url: 'https://www.adremkeukens.be/', logo: 'assets/partners/adrem-keukens.svg' },
-    { name: 'Leonidas', url: 'https://www.leonidas.com/', logo: 'assets/partners/leonidas.png' },
-    { name: 'Hubo', logo: 'assets/partners/hubo.png' },
-    { name: 'Stad Eeklo', url: 'https://www.eeklo.be', logo: 'assets/partners/stad-eeklo.png', info: 'Krugerfestival vindt plaats op de Kruger, in het hart van Eeklo.' },
-    { name: 'Christiaens' },
-    { name: 'Van Steenberge' },
-    { name: 'Flandria' },
-    { name: '3T Team' },
-    { name: 'Buyck' },
-    { name: 'De Zutter-Zoon' },
-    { name: 'Matuzszak' },
-    { name: 'Smet Uitvaart' },
-    { name: 'Taptoe' },
-    { name: 'DD Projectbouw' },
-    { name: 'Tieberghien' },
-    { name: 'Ghyselink' },
-    { name: 'Kantoor Van De Woestijne' },
-    { name: 'Flanders Fruit' },
-    { name: 'Moeder Madlin' }
+    { name: 'Steyaert-Heene', logo: 'steyaert-heene.png', url: 'https://www.steyaertheene.be/' },
+    { name: 'Adrem Keukens', logo: 'adrem-keukens.svg', url: 'https://www.adremkeukens.be/' },
+    { name: 'Leonidas', logo: 'leonidas.png', url: 'https://www.leonidas.com/' },
+    { name: 'J. Christiaens' },
+    { name: 'Stad Eeklo', logo: 'stad-eeklo.png', url: 'https://www.eeklo.be/' }
+  ],
+  sponsors: [
+    { name: 'Brouwerij Van Steenberge NV', logo: 'van-steenberge.svg' },
+    { name: 'Flandria Drinks BV', logo: 'flandria-drinks.png' },
+    { name: '3T Services' },
+    { name: 'Victor Buyck Steel Construction NV', logo: 'victor-buyck.png' },
+    { name: 'De Sutter A. en Zoon NV' },
+    { name: 'Optiek Matuszczak', logo: 'matuszczak.png' },
+    { name: 'Hubo Eeklo', logo: 'hubo.png' },
+    { name: 'Smet Uitvaart BV' },
+    { name: 'Publi Taptoe NV', logo: 'taptoe.png' },
+    { name: 'DD Projectbouw BV', logo: 'dd-projectbouw.jpg' },
+    { name: 'Rouwcentrum Tieberghien BV' },
+    { name: 'Sparrenhof BV' },
+    { name: 'Garage Ghyselinck BV', logo: 'garage-ghyselinck.jpg' },
+    { name: 'Kantoor Van De Woestijne - De Boever BV' },
+    { name: 'Flanders Fruit', logo: 'flanders-fruit.svg' }
   ],
   sponsorUrl: 'https://kaaifeesten.be/contact'
 };

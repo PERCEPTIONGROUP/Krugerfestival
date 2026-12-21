@@ -1,0 +1,3 @@
+# Testomgeving: niet indexeren. Weghalen bij de lancering.
+/*
+  X-Robots-Tag: noindex, nofollow

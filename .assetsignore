@@ -1,0 +1,11 @@
+.git
+.gitignore
+.assetsignore
+.nojekyll
+.wrangler
+.claude
+_verborgen
+.DS_Store
+node_modules
+wrangler.jsonc
+README.md

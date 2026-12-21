@@ -1,5 +1,5 @@
 (() => {
-  const { artists, days, partners, start, sponsorUrl } = window.KF;
+  const { artists, days, partners, sponsors, start, sponsorUrl } = window.KF;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
@@ -59,13 +59,13 @@
   </header>
   <nav class="menu" id="menu" aria-label="Hoofdmenu">
     <ol>
-      ${[['Home', 'index.html'], ['Line-up', H + '#lineup'], ['Programma', 'programma.html'], ['Tickets', H + '#tickets'], ['Waarom &amp; waar', H + '#waarom'], ['Partners', 'partners.html']]
+      ${[['Home', 'index.html'], ['Line-up', H + '#lineup'], ['Programma', 'programma.html'], ['Tickets', H + '#tickets'], ['Waarom &amp; waar', H + '#waarom'], ['Sponsors', 'sponsors.html']]
         .map(([t, h], i) => `<li><a href="${h}" style="--i:${i}">${t}</a></li>`).join('')}
     </ol>
     <aside>
       ${MARK_LIGHT}
       <div><small>Wanneer</small><p>Zaterdag 15 &amp; zondag 16 mei 2027</p></div>
-      <div><small>Waar</small><p>De Kruger, Eeklo</p></div>
+      <div><small>Waar</small><p>Het Krügercenter, Eeklo</p></div>
       <a class="btn btn--paper" href="${H}#tickets" style="align-self:flex-start">Bestel tickets ${ICON.arrow}</a>
     </aside>
   </nav>`;
@@ -74,8 +74,8 @@
   <footer class="ftr">
     <div class="wrap">
       <div class="ftr-top">
-        <div class="ftr-cta"><h2 class="h2">Tot op<br>de Kruger.</h2></div>
-        <div><h3>Festival</h3><ul><li><a href="${H}#lineup">Line-up</a></li><li><a href="programma.html">Programma</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="${H}#waarom">Waarom &amp; waar</a></li></ul></div>
+        <div class="ftr-cta"><h2 class="h2">Tot in<br>het Krügercenter.</h2></div>
+        <div><h3>Festival</h3><ul><li><a href="${H}#lineup">Line-up</a></li><li><a href="programma.html">Programma</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="${H}#waarom">Waarom &amp; waar</a></li><li><a href="sponsors.html">Sponsors</a></li></ul></div>
         <div><h3>Praktisch</h3><ul><li>Stationsstraat 82, 9900 Eeklo</li><li>15 &amp; 16 mei 2027</li><li><a href="https://kaaifeesten.be" target="_blank" rel="noopener">kaaifeesten.be</a></li></ul></div>
         <div><h3>Volg ons</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul></div>
       </div>
@@ -243,31 +243,19 @@
   /* ---------- marquee + partners ---------- */
   const mq = $('#marq');
   if (mq) { const names = artists.filter(a => !a.hidden).map(a => `<span>${a.name}</span><span>?</span>`).join(''); mq.innerHTML = names + names; }
+  // sponsor: logo als er een is, anders de naam; met link als er een url is
+  const sp = (p, i) => {
+    const inner = p.logo ? `<img src="assets/sponsors/${p.logo}" alt="${p.name}" loading="lazy" draggable="false">` : `<span>${p.name}</span>`;
+    return p.url ? `<a class="sp" href="${p.url}" target="_blank" rel="noopener" style="--i:${i}">${inner}</a>` : `<div class="sp" style="--i:${i}">${inner}</div>`;
+  };
+  // doorlopende logoband met hoofdsponsors: lijst twee keer voor een naadloze lus
+  const pb = $('#partners-banner');
+  if (pb) { const row = partners.map(sp).join(''); pb.innerHTML = `<div class="logos-in">${row}</div><div class="logos-in" aria-hidden="true">${row}</div>`; }
   const pg = $('#partners-grid');
-  const EXT = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14 14.5 5.5M7.5 5.5h7v7"/></svg>';
-  const pIn = p => `<span>${p.logo ? `<img src="${p.logo}" alt="${p.name}" loading="lazy">` : p.name}</span>`;
-  if (pg) pg.innerHTML = partners.map((p, i) =>
-    p.info ? `<button class="partner" data-p="${i}" style="--i:${i}" aria-label="${p.name}, meer info">${pIn(p)}<i>${ICON.plus}</i></button>`
-    : p.url ? `<a class="partner" href="${p.url}" target="_blank" rel="noopener" style="--i:${i}" aria-label="${p.name}, website opent in een nieuw venster">${pIn(p)}<i>${EXT}</i></a>`
-    : `<div class="partner" style="--i:${i}">${pIn(p)}</div>`).join('');
+  if (pg) pg.innerHTML = partners.map(sp).join('');
+  const sg = $('#sponsors-grid');
+  if (sg) sg.innerHTML = sponsors.map(sp).join('');
   $$('[data-sponsor]').forEach(el => { el.href = sponsorUrl; });
-  if (pg) pg.addEventListener('click', e => {
-    const b = e.target.closest('button[data-p]'); if (!b) return;
-    const p = partners[+b.dataset.p];
-    const box = document.getElementById('lb');
-    box.innerHTML = `<div class="lb-in lb-in--p">
-      <button class="lb-x" aria-label="Sluiten">${ICON.x}</button>
-      <div class="lb-body">
-        <div class="lb-tags"><span class="tag tag--blue">Partner</span></div>
-        ${p.logo ? `<img class="lb-plogo" src="${p.logo}" alt="">` : ''}
-        <h2 class="lb-name">${p.name}</h2>
-        <p class="lb-bio">${p.info}</p>
-        ${p.url ? `<a class="btn btn--blue" href="${p.url}" target="_blank" rel="noopener" style="align-self:flex-start">Bezoek de website ${EXT}</a>` : ''}
-      </div></div>`;
-    box.setAttribute('aria-label', p.name);
-    if (!box.open) box.showModal();
-    void box.offsetWidth; box.classList.add('open');
-  });
 
   /* ---------- patroon uit logo-tegels ---------- */
   const map = $('#pattern');

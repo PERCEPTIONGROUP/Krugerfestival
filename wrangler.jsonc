@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Krügerfestival: alleen statische bestanden, geen worker-script en geen build.
+  "name": "krugerfestival",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Testomgeving: test.krügerfestival.be (punycode: xn--krgerfestival-xob.be).
+  "routes": [
+    { "pattern": "test.xn--krgerfestival-xob.be", "custom_domain": true }
+  ],
+  // De site staat in de root van de repo; .assetsignore houdt de rest buiten de upload.
+  "assets": { "directory": "." }
+}
