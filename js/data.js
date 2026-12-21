@@ -52,7 +52,7 @@ window.KF = {
     { name: 'Rouwcentrum Tieberghien BV', logo: 'tieberghien.png', url: 'https://www.rouwcentrum-tieberghien.be/' },
     { name: 'Sparrenhof BV', logo: 'sparrenhof.png', url: 'https://feestzaalsparrenhof.be/' },
     { name: 'Garage Ghyselinck BV', logo: 'garage-ghyselinck.png' },
-    { name: 'KANTOOR VAN DE WOESTIJNE - DE BOEVER' },
+    { name: 'Kantoor Van De Woestijne - De Boever', logo: 'van-de-woestijne.png' },
     { name: 'Flanders Fruit', logo: 'flanders-fruit.svg' }
   ],
   sponsorUrl: 'contact.html?onderwerp=brochure'
