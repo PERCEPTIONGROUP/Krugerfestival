@@ -13,7 +13,7 @@ window.KF = {
       links: {"website": "https://www.bartpeeters.net/", "instagram": "https://www.instagram.com/bart_peeters_officieel/", "facebook": "https://www.facebook.com/bartpeetersofficieel/", "tiktok": "https://www.tiktok.com/@bart_peeters_officieel", "youtube": "https://www.youtube.com/@BartPeetersOfficieel", "spotify": "https://open.spotify.com/artist/1LsW7KoHTgRLcZ7Jwt79MR"}, credit: 'Foto: ItsNyoty, CC BY-SA 4.0 (Wikimedia Commons)'
     },
     {
-      slug: 'average-rob', name: 'Average Rob', day: 'zo', home: true, noPhoto: true,
+      slug: 'average-rob', focus: [45, 35], name: 'Average Rob', day: 'zo', home: true,
       sub: 'DJ-set',
       bio: 'Average Rob komt naar de Kruger met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
       links: {"website": "https://averagerob.com/", "instagram": "https://www.instagram.com/averagerob/"}
