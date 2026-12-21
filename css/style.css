@@ -629,3 +629,5 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
 .lb-ph{position:absolute;inset:0;display:grid;place-items:center;background:var(--navy)}
 .lb-ph .mark{width:min(56%,260px);height:auto}
 .ticket .t-price .t-soon{font-size:clamp(30px,3vw,40px);line-height:1.1;letter-spacing:-.03em}
+
+.partners>* img{mix-blend-mode:multiply;max-width:min(150px,80%);max-height:72px}
