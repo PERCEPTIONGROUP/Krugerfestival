@@ -35,7 +35,7 @@ window.KF = {
     { name: 'Steyaert-Heene', logo: 'steyaert-heene.png', url: 'https://www.steyaertheene.be/' },
     { name: 'Adrem Keukens', logo: 'adrem-keukens.svg', url: 'https://www.adremkeukens.be/' },
     { name: 'Leonidas', logo: 'leonidas.png', url: 'https://www.leonidas.com/' },
-    { name: 'J. Christiaens' },
+    { name: 'J. Christiaens', logo: 'christiaens.png', url: 'https://www.metaalchristiaens.be/' },
     { name: 'Stad Eeklo', logo: 'stad-eeklo.png', url: 'https://www.eeklo.be/' }
   ],
   sponsors: [
