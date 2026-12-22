@@ -818,3 +818,14 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
 }
 @media(prefers-reduced-motion:reduce){.tix-stapel .tk,.tix-stapel.in .tk{opacity:1;transform:rotate(var(--r));transition:none}}
 @media(max-width:900px){.tix-stapel{order:1;margin-inline:auto;width:100%}}
+
+/* meehelpen: 1 dag helpen + 1 dag gratis */
+.vr-deal{display:flex;align-items:stretch;gap:clamp(10px,1.6vw,20px);margin-top:clamp(28px,3.5vw,44px);max-width:860px}
+.vr-dag{flex:1;background:var(--paper-2);border-radius:var(--r);padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:4px}
+.vr-dag--gratis{background:var(--b2);color:#fff;border-top-right-radius:var(--R)}
+.vr-nr{font:600 13px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+.vr-dag b{font:700 clamp(30px,3.4vw,48px)/1 var(--display);letter-spacing:-.035em;margin-top:6px}
+.vr-dag small{font-size:15px;opacity:.75;margin-top:8px}
+.vr-plus{align-self:center;font:700 clamp(32px,3.4vw,48px)/1 var(--display);color:var(--b2)}
+.vr-beide{margin-top:16px;color:var(--ink-2)}
+@media(max-width:640px){.vr-deal{flex-direction:column}.vr-plus{align-self:flex-start;margin-left:20px}}
