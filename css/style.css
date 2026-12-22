@@ -788,3 +788,33 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
 .wave.is-live .btn{background:#fff;color:var(--b2)}
 .wave .btn.is-off{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;pointer-events:none}
 @media(max-width:900px){.tix-grid{grid-template-columns:1fr}.waves{position:static;order:-1}}
+
+/* tickets 22 dec (2): links een stapel ticketjes op tafel, details in de shop */
+.tix-stapel{position:relative;container-type:inline-size;aspect-ratio:1/1.08;max-width:640px;perspective:1200px}
+.tk{position:absolute;left:var(--x);top:calc(var(--i) * 18.5cqw + 2cqw);width:66cqw;aspect-ratio:2.35;display:flex;border-radius:18px;background:var(--paper-2);color:var(--navy);
+  box-shadow:0 1px 0 rgba(3,9,98,.05),0 14px 30px -12px rgba(3,9,98,.35);transform:rotate(var(--r));z-index:calc(var(--i) + 1);
+  -webkit-mask:radial-gradient(circle 13px at 72% 0,#0000 12.5px,#000 13px) top/100% 51% no-repeat,radial-gradient(circle 13px at 72% 100%,#0000 12.5px,#000 13px) bottom/100% 51% no-repeat;
+  transition:transform .6s var(--out),box-shadow .6s var(--out)}
+.tk-main{flex:0 0 72%;padding:3.6cqw 3.8cqw;display:flex;flex-direction:column;justify-content:flex-start;border-right:2px dashed color-mix(in srgb,currentColor 25%,transparent)}
+.tk-soort{font:600 max(10px,1.9cqw)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.tk-titel{font:700 6.6cqw/1 var(--display);margin-top:1.4cqw;letter-spacing:-.04em}
+.tk-onder{margin-top:auto;font-size:max(11px,2.1cqw);opacity:.75}
+.tk-stub{flex:1;display:grid;place-items:center;position:relative}
+.tk-stub svg{width:46%;fill:currentColor;opacity:.9}
+.tk-stub i{position:absolute;left:18%;right:18%;bottom:16%;height:10px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px);opacity:.35}
+.tk--za{background:var(--b1);color:#fff}
+.tk--zo{background:var(--b4);color:var(--navy)}
+.tk--combi{background:var(--b2);color:#fff}
+.tk--vip{background:var(--navy);color:#fff}
+.tk--vip .tk-stub svg{fill:#E8344E}
+.tk--licht{background:var(--paper-2);color:var(--navy)}
+/* ze vallen een voor een op tafel */
+.tix-stapel .tk{opacity:0;transform:translateY(-140px) rotate(calc(var(--r) * -3)) scale(1.08)}
+.tix-stapel.in .tk{opacity:1;transform:rotate(var(--r));transition:transform .9s cubic-bezier(.2,1.35,.4,1) calc(var(--i) * .13s + .1s),opacity .3s linear calc(var(--i) * .13s + .1s),box-shadow .6s var(--out)}
+/* over de stapel bewegen: ze schuiven wat uit elkaar */
+@media(hover:hover){
+  .tix-stapel.in:hover .tk{transform:translate(calc((var(--i) - 2) * 10px),calc((var(--i) - 2) * -6px)) rotate(calc(var(--r) * 1.35));transition-delay:0s}
+  .tix-stapel.in .tk:hover{transform:translateY(-18px) rotate(calc(var(--r) * .4)) scale(1.03);box-shadow:0 28px 50px -18px rgba(3,9,98,.5);z-index:20}
+}
+@media(prefers-reduced-motion:reduce){.tix-stapel .tk,.tix-stapel.in .tk{opacity:1;transform:rotate(var(--r));transition:none}}
+@media(max-width:900px){.tix-stapel{order:1;margin-inline:auto;width:100%}}
