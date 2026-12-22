@@ -76,7 +76,7 @@
         <div class="ftr-cta"><h2 class="h2">Tot in<br>Krugershopping.</h2></div>
         <div><h3>Festival</h3><ul><li><a href="lineup.html">Line-up</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="sponsors.html">Sponsors</a></li><li><a href="vrijwilligers.html">Meehelpen</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h3>Praktisch</h3><ul><li>Stationsstraat 82, 9900 Eeklo</li><li>15 &amp; 16 mei 2027</li><li><a href="mailto:info@krugerfestival.be">info@krugerfestival.be</a></li><li><a href="https://kaaifeesten.be" target="_blank" rel="noopener">kaaifeesten.be</a></li></ul></div>
-        <div><h3>Volg ons</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul></div>
+        <div><h3>Volg ons</h3><ul><li><a href="https://www.instagram.com/krugerfestival.eeklo/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597878271267" target="_blank" rel="noopener">Facebook</a></li></ul></div>
       </div>
       <div class="ftr-word" aria-hidden="true"><span data-fit>Krugerfestival</span></div>
       <div class="ftr-bot"><span>© 2027 De Kaaifeesten Eeklo · Gebuurtedekenij Steunt Elkander, sinds 1927</span><a class="credit" href="https://www.studio-perception.be" target="_blank" rel="noopener" aria-label="Website door Studio Perception"><span>Website door</span><img src="assets/studio-perception.svg" alt="Studio Perception" width="116" height="30"></a></div>
