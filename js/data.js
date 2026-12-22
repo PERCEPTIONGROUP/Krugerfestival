@@ -13,9 +13,9 @@ window.KF = {
       links: {"website": "https://www.bartpeeters.net/", "instagram": "https://www.instagram.com/bart_peeters_officieel/", "facebook": "https://www.facebook.com/bartpeetersofficieel/", "tiktok": "https://www.tiktok.com/@bart_peeters_officieel", "youtube": "https://www.youtube.com/@BartPeetersOfficieel", "spotify": "https://open.spotify.com/artist/1LsW7KoHTgRLcZ7Jwt79MR"}, credit: 'Foto: ItsNyoty, CC BY-SA 4.0 (Wikimedia Commons)'
     },
     {
-      slug: 'average-rob', focus: [45, 35], name: 'Average Rob', day: 'zo', home: true,
+      slug: 'average-rob', focus: [45, 35], name: 'Average Rob & Omdat Het Kan', day: 'zo', home: true,
       sub: 'DJ-set',
-      bio: 'Average Rob komt naar Krugershopping met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
+      bio: 'Average Rob & Omdat Het Kan komen naar Krugershopping met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
       links: {"website": "https://averagerob.com/", "instagram": "https://www.instagram.com/averagerob/", "facebook": "https://www.facebook.com/TheAverageRob", "tiktok": "https://www.tiktok.com/@averagerob", "youtube": "https://www.youtube.com/averagerob", "spotify": "https://open.spotify.com/artist/1mEx53KMpnvYeAaAtFu0Fp"}
     },
     { slug: 'binnenkort-1', name: '?', day: 'za', hidden: true, home: true },
@@ -34,7 +34,7 @@ window.KF = {
   partners: [
     { name: 'Steyaert-Heene', logo: 'steyaert-heene.png', url: 'https://www.steyaertheene.be/' },
     { name: 'Adrem Keukens', logo: 'adrem-keukens.svg', url: 'https://www.adremkeukens.be/' },
-    { name: 'Leonidas', logo: 'leonidas.png', url: 'https://www.leonidas.com/' },
+    { name: 'Leonidas Eeklo', logo: 'leonidas-eeklo.png', url: 'https://www.leonidas.com/' },
     { name: 'J. Christiaens', logo: 'christiaens.png', url: 'https://www.metaalchristiaens.be/' },
     { name: 'Stad Eeklo', logo: 'stad-eeklo.png', url: 'https://www.eeklo.be/' }
   ],
