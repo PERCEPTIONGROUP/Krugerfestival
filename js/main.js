@@ -52,20 +52,20 @@
   <header class="hdr">
     <a class="brand" href="index.html" aria-label="Krugerfestival, home"><img src="assets/krugerfestival-logo.svg" alt="" width="634" height="200"></a>
     <div class="hdr-shadow"><div class="hdr-act">
-      <a class="b-tix" href="${H}#tickets">${TICKET_ICO}<span>Tickets</span></a>
+      <a class="b-tix" href="https://krugerfestival.tickoweb.be/" target="_blank" rel="noopener">${TICKET_ICO}<span>Tickets</span></a>
       <button class="b-menu" aria-expanded="false" aria-controls="menu"><i class="burger"></i><span>Menu</span></button>
     </div></div>
   </header>
   <nav class="menu" id="menu" aria-label="Hoofdmenu">
     <ol>
-      ${[['Home', 'index.html'], ['Line-up', 'lineup.html'], ['Tickets', H + '#tickets'], ['Sponsors', 'sponsors.html'], ['Vrijwilligers', 'vrijwilligers.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html']]
+      ${[['Home', 'index.html'], ['Line-up', 'lineup.html'], ['Tickets', H + '#tickets'], ['Sponsors', 'sponsors.html'], ['Meehelpen', 'vrijwilligers.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html']]
         .map(([t, h], i) => `<li><a href="${h}" style="--i:${i}">${t}</a></li>`).join('')}
     </ol>
     <aside>
       ${MARK_LIGHT}
       <div><small>Wanneer</small><p>Zaterdag 15 &amp; zondag 16 mei 2027</p></div>
-      <div><small>Waar</small><p>Het Krugercenter, Eeklo</p></div>
-      <a class="btn btn--paper" href="${H}#tickets" style="align-self:flex-start">Bestel tickets ${ICON.arrow}</a>
+      <div><small>Waar</small><p>Krugershopping, Eeklo</p></div>
+      <a class="btn btn--paper" href="https://krugerfestival.tickoweb.be/" target="_blank" rel="noopener" style="align-self:flex-start">Bestel tickets ${ICON.arrow}</a>
     </aside>
   </nav>`;
 
@@ -73,8 +73,8 @@
   <footer class="ftr">
     <div class="wrap">
       <div class="ftr-top">
-        <div class="ftr-cta"><h2 class="h2">Tot in<br>het Krugercenter.</h2></div>
-        <div><h3>Festival</h3><ul><li><a href="lineup.html">Line-up</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="sponsors.html">Sponsors</a></li><li><a href="vrijwilligers.html">Vrijwilligers</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="ftr-cta"><h2 class="h2">Tot in<br>Krugershopping.</h2></div>
+        <div><h3>Festival</h3><ul><li><a href="lineup.html">Line-up</a></li><li><a href="${H}#tickets">Tickets</a></li><li><a href="sponsors.html">Sponsors</a></li><li><a href="vrijwilligers.html">Meehelpen</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h3>Praktisch</h3><ul><li>Stationsstraat 82, 9900 Eeklo</li><li>15 &amp; 16 mei 2027</li><li><a href="mailto:info@krugerfestival.be">info@krugerfestival.be</a></li><li><a href="https://kaaifeesten.be" target="_blank" rel="noopener">kaaifeesten.be</a></li></ul></div>
         <div><h3>Volg ons</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul></div>
       </div>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vrijwilligers · Krugerfestival · 15 &amp; 16 mei 2027</title>
+<title>Meehelpen · Krugerfestival · 15 &amp; 16 mei 2027</title>
 <meta name="description" content="Word vrijwilliger op Krugerfestival, 15 en 16 mei 2027 in Eeklo. Help mee aan de bar, het onthaal, de opbouw en meer.">
 <meta name="theme-color" content="#2F3DCC">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Host+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=41">
+<link rel="stylesheet" href="css/style.css?v=43">
 <script>(function(c){c.add('intro-on');if(sessionStorage.getItem('kf-seen'))c.add('intro-fast')})(document.documentElement.classList)</script>
 </head>
 <body>
@@ -21,9 +21,9 @@
 
 <main>
   <section class="wrap page-head">
-    <p class="eyebrow fade">Vrijwilligers</p>
+    <p class="eyebrow fade">Meehelpen</p>
     <h1 class="hero-title" style="font-size:clamp(56px,10vw,180px)"><span>Feest mee<br>van <b>binnenuit</b>.</span></h1>
-    <p class="lede fade" style="--d:1">Honderd jaar Kaaifeesten vieren we niet alleen. Zonder vrijwilligers geen Krugerfestival. Help je een shift mee? Dan sta je mee aan de basis van een weekend om nooit te vergeten.</p>
+    <p class="lede fade" style="--d:1">Honderd jaar Kaaifeesten vieren we niet alleen. Zonder helpers geen Krugerfestival. Help je een avond mee? Dan sta je mee aan de basis van een weekend om nooit te vergeten.</p>
   </section>
 
   <section class="wrap" style="padding-bottom:clamp(56px,7vw,96px)">
@@ -34,9 +34,9 @@
   <section class="wrap" style="padding-bottom:clamp(56px,7vw,96px)">
     <div class="vr-perks rv">
       <div><p class="eyebrow">Wat krijg je ervoor?</p><h2 class="h2">Een bedankje<br>dat telt.</h2></div>
-      <ul><li>Een leuke sfeer met een toffe ploeg</li><li>Gratis toegang tot het festival</li><li>Gratis eten en drinken tijdens je shift</li><li>Een drankkaart als bedankje</li></ul>
+      <ul><li>Een leuke sfeer met een toffe ploeg</li><li>De andere festivaldag gratis binnen</li><li>Gratis eten en drinken terwijl je helpt</li><li>Een drankkaart als bedankje</li></ul>
     </div>
-    <p class="vr-small rv">Wat we vragen: je bent minstens 16 jaar, je helpt minstens één shift van ongeveer 4 uur, en je hebt vooral zin om er samen een feest van te maken.</p>
+    <p class="vr-small rv">Wat we vragen: je bent minstens 16 jaar, je helpt één festivalavond mee, en je hebt vooral zin om er samen een feest van te maken. De andere dag ben je gratis welkom.</p>
   </section>
 
   <section class="wrap ct" id="inschrijven" style="padding-bottom:clamp(88px,11vw,168px)">
@@ -48,13 +48,9 @@
         <label class="ct-f"><span class="ct-lbl">Telefoon *</span><input name="telefoon" type="tel" autocomplete="tel" required></label>
         <label class="ct-f"><span class="ct-lbl">Leeftijd *</span><input name="leeftijd" type="number" min="16" max="99" inputmode="numeric" required></label>
       </div>
-      <fieldset class="vr-set"><legend class="ct-lbl">Wanneer kan je? *</legend>
-        <label class="vr-chk"><input type="checkbox" name="dag" value="Opbouw (voor het festival)"><span>Opbouw</span></label>
-        <label class="vr-chk"><input type="checkbox" name="dag" value="Zaterdag 15 mei"><span>Zaterdag 15 mei</span></label>
-        <label class="vr-chk"><input type="checkbox" name="dag" value="Zondag 16 mei"><span>Zondag 16 mei</span></label>
-        <label class="vr-chk"><input type="checkbox" name="dag" value="Afbraak (na het festival)"><span>Afbraak</span></label>
-      </fieldset>
-      <fieldset class="vr-set"><legend class="ct-lbl">Wat doe je het liefst?</legend><label class="vr-chk"><input type="checkbox" name="taak" value="Bar"><span>Bar</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Onthaal & tickets"><span>Onthaal &amp; tickets</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Opbouw & afbraak"><span>Opbouw &amp; afbraak</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Food & catering"><span>Food &amp; catering</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Netheid & duurzaamheid"><span>Netheid &amp; duurzaamheid</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Waar nodig"><span>Waar nodig</span></label></fieldset>
+      <fieldset class="vr-set" id="vr-taak"><legend class="ct-lbl">Wat doe je het liefst? *</legend><label class="vr-chk"><input type="checkbox" name="taak" value="Bar"><span>Bar</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Onthaal & tickets"><span>Onthaal &amp; tickets</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Opbouw & afbraak"><span>Opbouw &amp; afbraak</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Food & catering"><span>Food &amp; catering</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Netheid & duurzaamheid"><span>Netheid &amp; duurzaamheid</span></label><label class="vr-chk"><input type="checkbox" name="taak" value="Waar nodig"><span>Waar nodig</span></label></fieldset>
+      <fieldset class="vr-set" id="vr-fest" hidden><legend class="ct-lbl">Welke festivaldag kan je? *</legend><label class="vr-chk"><input type="checkbox" name="dag" value="Zaterdag 15 mei"><span>Zaterdag 15 mei</span></label><label class="vr-chk"><input type="checkbox" name="dag" value="Zondag 16 mei"><span>Zondag 16 mei</span></label></fieldset>
+      <fieldset class="vr-set" id="vr-bouw" hidden><legend class="ct-lbl">Welke dagen kan je voor opbouw of afbraak? *</legend><label class="vr-chk"><input type="checkbox" name="bouw" value="Opbouw woensdag 12 mei"><span>Wo 12 mei</span></label><label class="vr-chk"><input type="checkbox" name="bouw" value="Opbouw donderdag 13 mei"><span>Do 13 mei</span></label><label class="vr-chk"><input type="checkbox" name="bouw" value="Opbouw vrijdag 14 mei"><span>Vr 14 mei</span></label><label class="vr-chk"><input type="checkbox" name="bouw" value="Afbraak maandag 17 mei"><span>Ma 17 mei</span></label><label class="vr-chk"><input type="checkbox" name="bouw" value="Afbraak dinsdag 18 mei"><span>Di 18 mei</span></label></fieldset>
       <label class="ct-f"><span class="ct-lbl">Nog iets dat we moeten weten?</span><textarea name="bericht" rows="4" placeholder="Bv. ervaring of met wie je samen wil werken…"></textarea></label>
       <p class="ct-err" id="vr-err" role="alert" hidden></p>
       <div class="ct-act">
@@ -63,9 +59,9 @@
       </div>
     </form>
     <aside class="ct-side rv" style="--d:1">
-      <div><p class="ct-lbl">Vragen over vrijwilligerswerk?</p><a class="ct-mail" href="mailto:info@krugerfestival.be?subject=Vrijwilligers%20Krugerfestival">info@krugerfestival.be</a></div>
+      <div><p class="ct-lbl">Vragen over meehelpen?</p><a class="ct-mail" href="mailto:info@krugerfestival.be?subject=Vrijwilligers%20Krugerfestival">info@krugerfestival.be</a></div>
       <div><p class="ct-lbl">Wanneer</p><p>Zaterdag 15 &amp; zondag 16 mei 2027<br>plus opbouw en afbraak</p></div>
-      <div><p class="ct-lbl">Waar</p><p>Het Krugercenter<br>Stationsstraat 82, 9900 Eeklo</p></div>
+      <div><p class="ct-lbl">Waar</p><p>Krugershopping<br>Stationsstraat 82, 9900 Eeklo</p></div>
       <a class="btn btn--line" href="faq.html" style="align-self:flex-start">Veelgestelde vragen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a>
     </aside>
   </section>
@@ -73,27 +69,35 @@
 <script>
 (() => {
   const f = document.getElementById('vr-form'), err = document.getElementById('vr-err');
+  const toon = () => {
+    const t = [...f.querySelectorAll('[name=taak]:checked')].map(x => x.value);
+    f.querySelector('#vr-bouw').hidden = !t.includes('Opbouw & afbraak');
+    f.querySelector('#vr-fest').hidden = !t.some(x => x !== 'Opbouw & afbraak');
+  };
+  f.addEventListener('change', e => { if (e.target.name === 'taak') toon(); });
+  toon();
   f.addEventListener('submit', e => {
     e.preventDefault();
     f.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
     const bad = [...f.querySelectorAll('input[required]')].find(el => !el.checkValidity());
-    const days = [...f.querySelectorAll('[name=dag]:checked')].map(x => x.value);
-    if (bad || !days.length) {
+    const tasks = [...f.querySelectorAll('[name=taak]:checked')].map(x => x.value);
+    const days = [...f.querySelectorAll('#vr-fest:not([hidden]) [name=dag]:checked, #vr-bouw:not([hidden]) [name=bouw]:checked')].map(x => x.value);
+    const leeg = !tasks.length ? '#vr-taak' : [...f.querySelectorAll('#vr-fest:not([hidden]), #vr-bouw:not([hidden])')].map(x => '#' + x.id).find(q => !f.querySelector(q + ' :checked'));
+    if (bad || leeg) {
       if (bad) { bad.closest('.ct-f').classList.add('bad'); bad.focus(); }
-      else f.querySelector('.vr-set').classList.add('bad');
-      err.textContent = bad && bad.name === 'leeftijd' && bad.value ? 'Vrijwilligers zijn minstens 16 jaar.' : bad && bad.type === 'email' && bad.value ? 'Vul een geldig e-mailadres in.' : !bad ? 'Kies minstens één moment waarop je kan helpen.' : 'Vul de verplichte velden in.';
+      else f.querySelector(leeg).classList.add('bad');
+      err.textContent = bad && bad.name === 'leeftijd' && bad.value ? 'Helpers zijn minstens 16 jaar.' : bad && bad.type === 'email' && bad.value ? 'Vul een geldig e-mailadres in.' : !bad ? (leeg === '#vr-taak' ? 'Kies wat je het liefst doet.' : 'Kies minstens één dag waarop je kan helpen.') : 'Vul de verplichte velden in.';
       err.hidden = false; return;
     }
     err.hidden = true;
     const v = n => f[n].value.trim();
-    const tasks = [...f.querySelectorAll('[name=taak]:checked')].map(x => x.value);
     const body = [
-      'Inschrijving vrijwilliger Krugerfestival', '',
+      'Inschrijving helper Krugerfestival', '',
       `Naam: ${v('naam')}`, `E-mail: ${v('email')}`, `Telefoon: ${v('telefoon')}`, `Leeftijd: ${v('leeftijd')}`, '',
-      `Beschikbaar: ${days.join(', ')}`, `Voorkeur: ${tasks.length ? tasks.join(', ') : 'geen voorkeur'}`,
+      `Beschikbaar: ${days.join(', ')}`, `Voorkeur: ${tasks.join(', ')}`,
       ...(v('bericht') ? ['', v('bericht')] : [])
     ].join('\n');
-    location.href = `mailto:info@krugerfestival.be?subject=${encodeURIComponent('Vrijwilliger · Krugerfestival · ' + v('naam'))}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:info@krugerfestival.be?subject=${encodeURIComponent('Meehelpen · Krugerfestival · ' + v('naam'))}&body=${encodeURIComponent(body)}`;
   });
 })();
 </script>
@@ -102,7 +106,7 @@
 </main>
 
 <div id="footer"></div>
-<script src="js/data.js?v=21"></script>
-<script src="js/main.js?v=22"></script>
+<script src="js/data.js?v=23"></script>
+<script src="js/main.js?v=23"></script>
 </body>
 </html>

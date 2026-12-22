@@ -5,8 +5,10 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  // Testomgeving: test.krügerfestival.be (punycode: xn--krgerfestival-xob.be).
+  // Productie: krugerfestival.be (+ www). Testomgeving: test.krügerfestival.be (punycode: xn--krgerfestival-xob.be).
   "routes": [
+    { "pattern": "krugerfestival.be", "custom_domain": true },
+    { "pattern": "www.krugerfestival.be", "custom_domain": true },
     { "pattern": "test.xn--krgerfestival-xob.be", "custom_domain": true }
   ],
   // De site staat in de root van de repo; .assetsignore houdt de rest buiten de upload.

@@ -15,8 +15,8 @@ window.KF = {
     {
       slug: 'average-rob', focus: [45, 35], name: 'Average Rob', day: 'zo', home: true,
       sub: 'DJ-set',
-      bio: 'Average Rob komt naar het Krugercenter met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
-      links: {"website": "https://averagerob.com/", "instagram": "https://www.instagram.com/averagerob/"}
+      bio: 'Average Rob komt naar Krugershopping met een DJ-set vol feestmuziek, meezingers en hits van toen en nu.',
+      links: {"website": "https://averagerob.com/", "instagram": "https://www.instagram.com/averagerob/", "facebook": "https://www.facebook.com/TheAverageRob", "tiktok": "https://www.tiktok.com/@averagerob", "youtube": "https://www.youtube.com/averagerob", "spotify": "https://open.spotify.com/artist/1mEx53KMpnvYeAaAtFu0Fp"}
     },
     { slug: 'binnenkort-1', name: '?', day: 'za', hidden: true, home: true },
     { slug: 'binnenkort-2', name: '?', day: 'za', hidden: true, home: true },

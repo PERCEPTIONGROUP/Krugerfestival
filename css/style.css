@@ -744,11 +744,24 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
 @media (max-width:1024px){.vr-roles{grid-template-columns:repeat(2,minmax(0,1fr))}.vr-perks{grid-template-columns:1fr}}
 @media (max-width:640px){.vr-roles{grid-template-columns:1fr}}
 .menu li{font-size:clamp(30px,min(5.6vw,7.2vh),88px)}@media (max-width:640px){.menu li{font-size:clamp(28px,min(9vw,5.6vh),46px)}}
+/* tegoed: 4 kaarten naast elkaar op desktop */
+@media (min-width:1001px){.tickets--4{grid-template-columns:repeat(4,1fr)}.tickets--4 .t-price b{font-size:clamp(48px,4.4vw,72px)}}
+/* status uit de Tickoweb-feed */
+.ticket .btn.is-off{pointer-events:none;opacity:.5}
 
-/* ---------- nieuw logo in de kop: papieren vlak houdt het leesbaar op foto's en donker ---------- */
-.hdr .brand{background:var(--paper);border-radius:var(--r);padding:8px 12px 8px 0;margin:-8px 0 0;box-shadow:-12px 0 0 var(--paper)}
+/* ---------- nieuw logo in de kop, zonder vlak eronder ---------- */
+.hdr .brand{background:none;padding:0;margin:0;box-shadow:none}
 .hdr .brand img{display:block;height:48px;width:auto}
 .hdr.is-scrolled .brand{border-radius:var(--r)}
 @media (max-width:900px){.hdr .brand{margin:0}.hdr .brand img{height:38px}}
-@media (max-width:480px){.hdr .brand{padding:5px 8px 5px 0}.hdr .brand img{height:30px}}
+@media (max-width:480px){.hdr .brand img{height:30px}}
 .sp img[src$="studio-perception.svg"]{padding:9px 12%}
+
+/* feedback 22 dec: grote ticketknop op de line-up en het 100-merk op de homepage */
+.btn--big{font-size:clamp(18px,1.6vw,22px);padding:.95em 1.6em}
+.k100{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.k100 img{width:56px;height:56px;display:block}
+.k100 span{display:flex;flex-direction:column;font-size:15px;line-height:1.25;color:var(--navy);font-weight:500}
+.k100 b{font-weight:700}
+@media(max-width:640px){.k100 img{width:46px;height:46px}.k100 span{font-size:13px}}
+.vr-set[hidden]{display:none}
