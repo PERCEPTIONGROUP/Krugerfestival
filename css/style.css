@@ -765,3 +765,26 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
 .k100 b{font-weight:700}
 @media(max-width:640px){.k100 img{width:46px;height:46px}.k100 span{font-size:13px}}
 .vr-set[hidden]{display:none}
+
+/* tickets 22 dec: links alle tickets onder elkaar, rechts de waves */
+.tix-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.tix-list .tix-sub{margin:clamp(28px,3vw,40px) 0 4px}
+.tix-list .tix-sub--eerst{margin-top:0}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.trow .t-name{font:700 clamp(20px,1.7vw,26px)/1.1 var(--display);letter-spacing:-.02em;margin:0}
+.trow .t-desc{font-size:14px;margin-top:6px}
+.trow .t-amt{font:700 clamp(28px,2.6vw,38px)/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
+.waves{position:sticky;top:110px;display:grid;gap:14px}
+.wave{background:var(--paper-2);border-radius:var(--r);padding:clamp(22px,2.4vw,32px);display:grid;gap:18px}
+.wave.is-live{background:var(--b2);color:#fff;border-top-right-radius:var(--R)}
+.wave.is-off{opacity:.6}
+.w-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.w-naam{font:700 clamp(26px,2.4vw,36px)/1 var(--display);letter-spacing:-.03em;margin:0}
+.w-st{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:99px;background:color-mix(in srgb,currentColor 12%,transparent)}
+.wave.is-live .w-st{background:#fff;color:var(--b2)}
+.w-prijs{font:700 clamp(44px,4.6vw,68px)/.95 var(--display);letter-spacing:-.04em;margin:0}
+.w-prijs small{display:block;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.wave .btn{justify-self:start;height:52px}
+.wave.is-live .btn{background:#fff;color:var(--b2)}
+.wave .btn.is-off{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;pointer-events:none}
+@media(max-width:900px){.tix-grid{grid-template-columns:1fr}.waves{position:static;order:-1}}
