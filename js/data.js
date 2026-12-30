@@ -1,6 +1,6 @@
 /* Krugerfestival — inhoud. Bio's uit de programmabrochure. */
 window.KF = {
-  start: '2027-05-15T16:00:00+02:00', // placeholder uur
+  start: '2027-05-15T19:00:00+02:00', // deuren open, zoals in de FAQ
   days: {
     za: { short: 'Za 15 mei', long: 'Zaterdag 15 mei' },
     zo: { short: 'Zo 16 mei', long: 'Zondag 16 mei' }
@@ -47,7 +47,7 @@ window.KF = {
     { name: 'Victor Buyck Steel Construction NV', logo: 'victor-buyck.png', url: 'https://victorbuyck.be/' },
     { name: 'De Sutter A. en Zoon NV', logo: 'de-sutter-man.png', url: 'https://desutter-man.be/' },
     { name: 'Optiek Matuszczak', logo: 'matuszczak.png', url: 'https://www.matuszczak.be/' },
-    { name: 'Hubo Eeklo', logo: 'hubo.png', url: 'https://www.hubo.be/' },
+    { name: 'Hubo Eeklo', logo: 'hubo.png', url: 'https://www.hubo.be/nl/winkels/eeklo/' },
     { name: 'Smet Uitvaart BV', logo: 'smet-uitvaart.svg', url: 'https://smet-uitvaart.eu/' },
     { name: 'Publi Taptoe NV', logo: 'taptoe.png', url: 'https://taptoe.be/' },
     { name: 'DD Projectbouw BV', logo: 'dd-projectbouw.png', url: 'https://ddprojectbouw.be/' },

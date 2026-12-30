@@ -4,7 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
   const bySlug = Object.fromEntries(artists.map(a => [a.slug, a]));
-  const photo = a => `assets/artists/${a.slug}.jpg`;
+  const photo = a => `assets/artists/${a.slug}.webp`;
   /* focuspunt: het hoofd blijft in beeld, wat de uitsnede ook is */
   const foc = a => a && a.focus ? ` data-focus="${a.focus.join(',')}"` : '';
   const placeFocus = img => {
@@ -135,7 +135,7 @@
   let cardN = 0;
   const card = a => { const n = cardN++; return `<button class="card kc rv${a.hidden ? ' card--hidden' : ''}"${a.hidden ? ' tabindex="-1"' : ''} data-slug="${a.slug}" data-day="${a.day}" data-shape="${n % 4}" data-len="${a.name.length >= 20 ? 'l' : a.name.length >= 12 ? 'm' : 's'}" aria-label="${a.hidden ? `Nog niet bekendgemaakt, ${days[a.day].long}` : `${a.name}, ${days[a.day].long}. Meer info`}">
       <span class="kc-top"><span class="kc-logo"><svg viewBox="0 0 120 120" aria-hidden="true">${TILES}</svg>Krugerfestival</span></span>
-      <span class="kc-art"><i class="kc-motif">${MOTIFS[n % MOTIFS.length]}</i>${a.hidden || a.noPhoto ? `<span class="kc-ph">${MARK}</span>` : `<img src="${photo(a)}"${foc(a)} alt="" loading="lazy" draggable="false" onerror="this.remove()">`}</span>
+      <span class="kc-art"><i class="kc-motif">${MOTIFS[n % MOTIFS.length]}</i>${a.hidden || a.noPhoto ? `<span class="kc-ph">${MARK}</span>` : `<img src="${photo(a)}"${foc(a)} alt="${a.name}" loading="lazy" draggable="false" onerror="this.remove()">`}</span>
       <span class="card-b"><span class="card-row"><span class="card-name">${a.name}</span>${a.hidden ? '' : `<i class="plus">${ICON.plus}</i>`}</span>${a.sub || a.guestOf ? `<span class="card-sub">${a.sub || 'gast bij ' + bySlug[a.guestOf].name}</span>` : ''}
         <span class="kc-meta"><span><small>Wanneer</small>${days[a.day].short} 2027</span></span></span>
     </button>`; };
@@ -224,12 +224,12 @@
   if (slides) {
     const fallback = () => {
       const list = ['bart-peeters'];
-      slides.innerHTML = list.map(s => `<i style="background-image:url(assets/artists/${s}.jpg)"></i>`).join('');
+      slides.innerHTML = list.map(s => `<i style="background-image:url(assets/artists/${s}.webp)"></i>`).join('');
       const els = $$('i', slides); let n = 0; els[0].classList.add('on');
       setInterval(() => { els[n].classList.remove('on'); n = (n + 1) % els.length; els[n].classList.add('on'); }, 4500);
     };
     const vid = $('#hero-video');
-    if (vid) { vid.addEventListener('error', fallback, { once: true }); vid.addEventListener('canplay', () => { vid.classList.add('on'); vid.play().catch(() => {}); }, { once: true }); if (vid.readyState > 2) vid.classList.add('on'); }
+    if (vid) { (vid.querySelector('source:last-of-type') || vid).addEventListener('error', fallback, { once: true }); vid.addEventListener('canplay', () => { vid.classList.add('on'); vid.play().catch(() => {}); }, { once: true }); if (vid.readyState > 2) vid.classList.add('on'); }
     else fallback();
     const outer = $('.media-outer');
     const onScroll = () => {
@@ -298,7 +298,7 @@
     el.style.fontSize = (100 * avail / w).toFixed(2) + 'px';
   });
   fit(); addEventListener('resize', fit); addEventListener('load', fit);
-  if (document.fonts) { document.fonts.load('800 100px Outfit').then(fit); document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); }
+  if (document.fonts) { document.fonts.load("800 100px 'Host Grotesk'").then(fit); document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); }
 
   /* ---------- scroll-reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -321,4 +321,10 @@
       requestAnimationFrame(step);
     }), { threshold: .35 }).observe(stats);
   }
+
+  /* ---------- kf-links: online zijn de adressen zonder .html (Cloudflare); zo volgt er geen omleiding ---------- */
+  if (location.protocol === 'https:') $$('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/^[a-z-]+\.html/.test(h)) a.setAttribute('href', '/' + h.replace(/^index\.html/, '').replace('.html', ''));
+  });
 })();

@@ -1,9 +1,23 @@
 # Veiligheidsheaders voor alle pagina's (Cloudflare leest dit bestand)
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://www.google.com https://open.spotify.com; connect-src 'self' https://krugerfestival.tickoweb.be; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.google.com https://open.spotify.com; connect-src 'self' https://krugerfestival.tickoweb.be; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+
+# Huisstijlmap en testomgeving horen niet in Google
+/brand/*
+  X-Robots-Tag: noindex
+https://test.xn--krgerfestival-xob.be/*
+  X-Robots-Tag: noindex
+
+# Lettertypes veranderen nooit, beelden zelden
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.mp4
+  ! Cache-Control
+  Cache-Control: public, max-age=604800

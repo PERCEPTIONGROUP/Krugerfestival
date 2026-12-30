@@ -12,5 +12,6 @@
     { "pattern": "test.xn--krgerfestival-xob.be", "custom_domain": true }
   ],
   // De site staat in de root van de repo; .assetsignore houdt de rest buiten de upload.
-  "assets": { "directory": "." }
+  // Onbekende adressen krijgen 404.html.
+  "assets": { "directory": ".", "not_found_handling": "404-page" }
 }
