@@ -9,3 +9,4 @@ _verborgen
 node_modules
 wrangler.jsonc
 README.md
+bitbucket-pipelines.yml

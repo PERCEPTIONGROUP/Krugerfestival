@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Host+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=48">
+<link rel="stylesheet" href="css/style.css?v=50">
 <script>(function(c){c.add('intro-on');if(sessionStorage.getItem('kf-seen'))c.add('intro-fast')})(document.documentElement.classList)</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
 
   <section class="wrap" style="padding-bottom:clamp(56px,7vw,96px)">
     <div class="vr-perks rv">
-      <div><p class="eyebrow">Wat krijg je ervoor?</p><h2 class="h2">Een bedankje<br>dat telt.</h2></div>
+      <div><h2 class="h2">Een bedankje<br>dat telt.</h2></div>
       <ul><li>Een leuke sfeer met een toffe ploeg</li><li>Gratis toegang op de dag dat je niet helpt</li><li>Gratis eten en drinken terwijl je helpt</li><li>Een drankkaart als bedankje</li></ul>
     </div>
     <p class="vr-small rv">Wat we vragen: je bent minstens 16 jaar, je helpt minstens één festivaldag mee, en je hebt vooral zin om er samen een feest van te maken. Help je één dag, dan ben je de andere dag gratis welkom.</p>
@@ -58,6 +58,7 @@
       <fieldset class="vr-set" id="vr-fest" hidden><legend class="ct-lbl">Welke festivaldag kan je? *</legend><label class="vr-chk"><input type="checkbox" name="dag" value="Zaterdag 15 mei"><span>Zaterdag 15 mei</span></label><label class="vr-chk"><input type="checkbox" name="dag" value="Zondag 16 mei"><span>Zondag 16 mei</span></label></fieldset>
       <fieldset class="vr-set" id="vr-bouw" hidden><legend class="ct-lbl">Welke dagen kan je voor opbouw of afbraak? *</legend><label class="vr-chk"><input type="checkbox" name="bouw" value="Opbouw woensdag 12 mei"><span>Wo 12 mei</span></label><label class="vr-chk"><input type="checkbox" name="bouw" value="Opbouw donderdag 13 mei"><span>Do 13 mei</span></label><label class="vr-chk"><input type="checkbox" name="bouw" value="Opbouw vrijdag 14 mei"><span>Vr 14 mei</span></label><label class="vr-chk"><input type="checkbox" name="bouw" value="Afbraak maandag 17 mei"><span>Ma 17 mei</span></label><label class="vr-chk"><input type="checkbox" name="bouw" value="Afbraak dinsdag 18 mei"><span>Di 18 mei</span></label></fieldset>
       <label class="ct-f"><span class="ct-lbl">Nog iets dat we moeten weten?</span><textarea name="bericht" rows="4" placeholder="Bv. ervaring of met wie je samen wil werken…"></textarea></label>
+<label class="ct-ok"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord dat Krugerfestival mijn gegevens gebruikt om mijn inschrijving als helper te verwerken en mij te contacteren. Meer in de <a href="privacy.html" style="text-decoration:underline">privacyverklaring</a>. *</span></label>
       <p class="ct-err" id="vr-err" role="alert" hidden></p>
       <div class="ct-act">
         <button class="btn btn--blue" type="submit">Verstuur inschrijving <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></button>
@@ -90,9 +91,9 @@
     const days = [...f.querySelectorAll('#vr-fest:not([hidden]) [name=dag]:checked, #vr-bouw:not([hidden]) [name=bouw]:checked')].map(x => x.value);
     const leeg = !tasks.length ? '#vr-taak' : [...f.querySelectorAll('#vr-fest:not([hidden]), #vr-bouw:not([hidden])')].map(x => '#' + x.id).find(q => !f.querySelector(q + ' :checked'));
     if (bad || leeg) {
-      if (bad) { bad.closest('.ct-f').classList.add('bad'); bad.focus(); }
+      if (bad) { bad.closest('.ct-f, .ct-ok').classList.add('bad'); bad.focus(); }
       else f.querySelector(leeg).classList.add('bad');
-      err.textContent = bad && bad.name === 'leeftijd' && bad.value ? 'Helpers zijn minstens 16 jaar.' : bad && bad.type === 'email' && bad.value ? 'Vul een geldig e-mailadres in.' : !bad ? (leeg === '#vr-taak' ? 'Kies wat je het liefst doet.' : 'Kies minstens één dag waarop je kan helpen.') : 'Vul de verplichte velden in.';
+      err.textContent = bad && bad.name === 'akkoord' ? 'Vink aan dat we je gegevens mogen gebruiken.' : bad && bad.name === 'leeftijd' && bad.value ? 'Helpers zijn minstens 16 jaar.' : bad && bad.type === 'email' && bad.value ? 'Vul een geldig e-mailadres in.' : !bad ? (leeg === '#vr-taak' ? 'Kies wat je het liefst doet.' : 'Kies minstens één dag waarop je kan helpen.') : 'Vul de verplichte velden in.';
       err.hidden = false; return;
     }
     err.hidden = true;
@@ -112,7 +113,7 @@
 </main>
 
 <div id="footer"></div>
-<script src="js/data.js?v=26"></script>
-<script src="js/main.js?v=24"></script>
+<script src="js/data.js?v=30"></script>
+<script src="js/main.js?v=26"></script>
 </body>
 </html>

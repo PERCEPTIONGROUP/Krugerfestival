@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Host+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=48">
+<link rel="stylesheet" href="css/style.css?v=50">
 <script>(function(c){c.add('intro-on');if(sessionStorage.getItem('kf-seen'))c.add('intro-fast')})(document.documentElement.classList)</script>
 </head>
 <body>
@@ -43,6 +43,7 @@
         <label class="ct-f ct-bedrijf"><span class="ct-lbl">Bedrijf <em>*</em></span><input name="bedrijf" autocomplete="organization"></label>
         <label class="ct-f ct-full"><span class="ct-lbl">Bericht <em class="ct-opt">*</em></span><textarea name="bericht" rows="6"></textarea></label>
       </div>
+<label class="ct-ok"><input type="checkbox" name="akkoord" required><span>Ik ga akkoord dat Krugerfestival mijn gegevens gebruikt om mijn vraag te beantwoorden. Meer in de <a href="privacy.html" style="text-decoration:underline">privacyverklaring</a>. *</span></label>
       <p class="ct-err" id="ct-err" role="alert" hidden></p>
       <div class="ct-act">
         <button class="btn btn--blue" type="submit">Verstuur bericht <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></button>
@@ -77,8 +78,8 @@
     const bad = [...f.querySelectorAll('input,textarea,select')].find(el => !el.checkValidity());
     f.querySelectorAll('.ct-f').forEach(l => l.classList.remove('bad'));
     if (bad) {
-      bad.closest('.ct-f')?.classList.add('bad');
-      err.textContent = bad.type === 'email' && bad.value ? 'Vul een geldig e-mailadres in.' : 'Vul de verplichte velden in.';
+      bad.closest('.ct-f, .ct-ok')?.classList.add('bad');
+      err.textContent = bad.name === 'akkoord' ? 'Vink aan dat we je gegevens mogen gebruiken.' : bad.type === 'email' && bad.value ? 'Vul een geldig e-mailadres in.' : 'Vul de verplichte velden in.';
       err.hidden = false; bad.focus(); return;
     }
     err.hidden = true;
@@ -98,7 +99,7 @@
 </main>
 
 <div id="footer"></div>
-<script src="js/data.js?v=26"></script>
-<script src="js/main.js?v=24"></script>
+<script src="js/data.js?v=30"></script>
+<script src="js/main.js?v=26"></script>
 </body>
 </html>

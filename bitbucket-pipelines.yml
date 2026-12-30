@@ -1,0 +1,17 @@
+# Elke push naar main zet de site automatisch online op Cloudflare
+# (krugerfestival.be, www en test.krügerfestival.be).
+#
+# Nodig in Bitbucket: Repository settings > Pipelines > Repository variables
+#   CLOUDFLARE_API_TOKEN   (Secured aanvinken)
+image: node:24-slim
+
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Site online zetten
+          deployment: production
+          max-time: 10
+          script:
+            - export CLOUDFLARE_ACCOUNT_ID=6591294fc1a861560a1e7621c1661c5c
+            - npx --yes wrangler@4.177.0 deploy

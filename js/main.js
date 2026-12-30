@@ -1,5 +1,5 @@
 (() => {
-  const { artists, days, partners, sponsors, start, sponsorUrl } = window.KF;
+  const { artists, days, partners, sponsors, start, sponsorUrl } = window.KF; const kleinePartners = window.KF.kleinePartners || [];
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
@@ -79,7 +79,7 @@
         <div><h3>Volg ons</h3><ul><li><a href="https://www.instagram.com/krugerfestival.eeklo/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597878271267" target="_blank" rel="noopener">Facebook</a></li></ul></div>
       </div>
       <div class="ftr-word" aria-hidden="true"><span data-fit>Krugerfestival</span></div>
-      <div class="ftr-bot"><span>© 2027 De Kaaifeesten Eeklo · Gebuurtedekenij Steunt Elkander, sinds 1927</span><a class="credit" href="https://www.studio-perception.be" target="_blank" rel="noopener" aria-label="Website door Studio Perception"><span>Website door</span><img src="assets/studio-perception.svg" alt="Studio Perception" width="116" height="30"></a></div>
+      <div class="ftr-bot"><span>© 2027 De Kaaifeesten Eeklo · Gebuurtedekenij Steunt Elkander, sinds 1927 · <a href="voorwaarden.html">Algemene voorwaarden</a> · <a href="privacy.html">Privacy &amp; cookies</a></span><a class="credit" href="https://www.studio-perception.be" target="_blank" rel="noopener" aria-label="Website door Studio Perception"><span>Website door</span><img src="assets/studio-perception.svg" alt="Studio Perception" width="116" height="30"></a></div>
     </div>
   </footer>
   <dialog class="lb" id="lb" aria-label="Artiest"></dialog>
@@ -194,7 +194,7 @@
         ${soc || sp ? `<div><h4>Volg &amp; luister</h4><div class="socials">${sp}${soc}</div></div>` : ''}
         ${acts ? `<div><h4>De acts</h4><div class="guests">${acts}</div></div>` : ''}
         ${a.credit ? `<p style="font-size:13px;color:var(--ink-2)">${a.credit}</p>` : ''}
-        ${spId ? `<iframe loading="lazy" title="Spotify: ${a.name}" src="https://open.spotify.com/embed/artist/${spId}?utm_source=generator&theme=0" allow="encrypted-media"></iframe>` : ''}
+        ${spId ? `<div class="sp-embed" style="position:relative;min-height:152px"><div class="consent-ph"><p>De speler komt van Spotify. Spotify kan daarbij cookies plaatsen.</p><button class="btn btn--blue" type="button" data-load-sp="${spId}" data-name="${a.name}">Toon Spotify-speler</button></div></div>` : ''}
       </div></div>`;
     if (!lb.open) lb.showModal();
     void lb.offsetWidth; lb.classList.add('open');
@@ -240,6 +240,15 @@
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
   }
 
+  /* ---------- kaart en Spotify pas laden na een klik (geen cookies van derden zonder toestemming) ---------- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-load-map],[data-load-sp]'); if (!b) return;
+    const fr = document.createElement('iframe'); fr.loading = 'lazy';
+    if (b.dataset.loadMap) { fr.title = 'Kaart: Krugershopping, Eeklo'; fr.referrerPolicy = 'no-referrer-when-downgrade'; fr.src = b.dataset.loadMap; }
+    else { fr.title = 'Spotify: ' + b.dataset.name; fr.allow = 'encrypted-media'; fr.src = `https://open.spotify.com/embed/artist/${b.dataset.loadSp}?utm_source=generator&theme=0`; fr.style.cssText = 'width:100%;height:152px;border:0;border-radius:12px'; }
+    const ph = b.closest('.consent-ph'); ph.replaceWith(fr);
+  });
+
   /* ---------- marquee + partners ---------- */
   const mq = $('#marq');
   if (mq) { const names = artists.filter(a => !a.hidden).map(a => `<span>${a.name}</span><span>?</span>`).join(''); mq.innerHTML = names + names; }
@@ -251,10 +260,16 @@
   // doorlopende logoband met hoofdsponsors: lijst twee keer voor een naadloze lus
   const pb = $('#partners-banner');
   if (pb) { const row = partners.map(sp).join(''); pb.innerHTML = `<div class="logos-in">${row}</div><div class="logos-in" aria-hidden="true">${row}</div>`; }
+  // kleinere, snellere band met de andere sponsors; duur volgt het aantal logo's
+  const sb = $('#sponsors-banner');
+  if (sb) { const row = sponsors.map(sp).join(''); sb.innerHTML = `<div class="logos-in">${row}</div><div class="logos-in" aria-hidden="true">${row}</div>`; sb.style.setProperty('--dur', sponsors.length * 1.8 + 's'); }
   const pg = $('#partners-grid');
   if (pg) pg.innerHTML = partners.map(sp).join('');
   const sg = $('#sponsors-grid');
   if (sg) sg.innerHTML = sponsors.map(sp).join('');
+  // partners: kleinste logo's, zonder link; sectie enkel tonen als er partners zijn
+  const kg = $('#kpartners-grid');
+  if (kg && kleinePartners.length) { kg.innerHTML = kleinePartners.map((p, i) => sp({ ...p, url: null }, i)).join(''); $$('.kp-show').forEach(e => e.hidden = false); }
 
   /* ---------- patroon uit logo-tegels ---------- */
   const map = $('#pattern');
