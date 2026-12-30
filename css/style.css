@@ -717,7 +717,7 @@ body.menu-open .hdr .brand,body.menu-open .hdr.is-scrolled .brand{opacity:0!impo
 .faq-i[open] summary i{background:var(--b2);color:#fff}
 .faq-i[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
 .faq-a{padding:0 56px 24px 0;color:var(--ink-2);font-size:17px;line-height:1.55;animation:faqIn .45s var(--out)}
-.faq-a p{margin:0;max-width:62ch}
+.faq-a p{margin:0;max-width:62ch}.faq-a p+p{margin-top:12px}
 .faq-a a{color:var(--b2);text-decoration:underline}
 @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}}
 .faq-cta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;background:var(--b3);color:var(--paper);border-radius:var(--r);padding:clamp(32px,4vw,56px)}
